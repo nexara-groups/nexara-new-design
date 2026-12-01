@@ -16,41 +16,64 @@
       var l = q === 'te' || q === 'en' ? q : null;
       try { l = l || localStorage.getItem('giveaway-lang'); } catch (e) {}
       if (l === 'te') { document.documentElement.setAttribute('data-lang', 'te'); document.documentElement.lang = 'te'; }
+      var t = new URLSearchParams(location.search).get('theme');
+      t = t === 'neo' || t === 'trust' ? t : null;
+      try { t = t || localStorage.getItem('nexara_theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'trust' ? 'trust' : 'neo');
     })();
   </script>
   <link rel="icon" type="image/svg+xml" href="/brand/nexara-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500..700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500..700&family=Noto+Sans+Telugu:wght@400;600;700&family=Syne:wght@700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --ink:#07090d; --lime:#c8ff00; --muted:#5b6472; --rule:#e6e8ec; --bg:#fbfbf9; --blue:#2f6fe4; --blue-wash:#eaf1fd; --warn:#fff4d6; }
+    :root, html[data-theme="trust"] {
+      --bg:#f5f7fa; --surface:#ffffff; --surface-2:#f2f5f9; --ink:#15201a; --copy:#3a4038; --muted:#5f6359; --rule:#e5e5e5;
+      --accent:#215F94; --accent-deep:#184A75; --accent-wash:#EDF3F9; --accent-line:#cddcec; --on-accent:#ffffff; --accent-glow:rgba(33,95,148,.4);
+      --tag-bg:#215F94; --on-tag:#ffffff; --dt-bg:transparent; --dt-mark:#cfe1f3; --yes:#1e7a4d; --no:#b0362c; --on-mark:#ffffff; --warn:#fff4d6;
+      --f-head:'Fraunces',Georgia,serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+      --head-weight:600; --head-case:none; --head-track:-.02em;
+      color-scheme: light;
+    }
+    html[data-theme="neo"] {
+      --bg:#000000; --surface:#0b0b0d; --surface-2:#121216; --ink:#ffffff; --copy:#cfd6cc; --muted:#9a9aa3; --rule:rgba(255,255,255,.12);
+      --accent:#ccff00; --accent-deep:#ccff00; --accent-wash:rgba(204,255,0,.05); --accent-line:rgba(204,255,0,.28); --on-accent:#000000; --accent-glow:rgba(204,255,0,.35);
+      --tag-bg:#ccff00; --on-tag:#000000; --dt-bg:rgba(204,255,0,.08); --dt-mark:rgba(204,255,0,.32); --yes:#00e5a0; --no:#ff5a4e; --on-mark:#000000; --warn:rgba(255,196,0,.15);
+      --f-head:'Syne','Space Grotesk',sans-serif; --f-body:'Space Grotesk',system-ui,sans-serif;
+      --head-weight:700; --head-case:uppercase; --head-track:-.01em;
+      color-scheme: dark;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.65; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-body); line-height:1.65; }
+    html[data-theme="neo"] body { background:radial-gradient(900px 520px at 85% -10%, rgba(204,255,0,.09), transparent 60%), radial-gradient(700px 480px at -10% 30%, rgba(0,240,255,.05), transparent 60%), #000; background-attachment:fixed; }
     .wrap { max-width:780px; margin:0 auto; padding:clamp(32px,6vw,80px) clamp(20px,5vw,32px); }
-    a { color:var(--ink); text-underline-offset:3px; }
+    a { color:var(--ink); text-underline-offset:3px; text-decoration-color:var(--accent); }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
     header { border-bottom:1px solid var(--rule); padding-bottom:24px; margin-bottom:8px; }
     .brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.02em; text-decoration:none; }
-    h1 { font-family:'Fraunces',serif; font-weight:600; font-size:clamp(30px,5vw,44px); letter-spacing:-.02em; margin:28px 0 6px; }
-    h2 { font-family:'Fraunces',serif; font-weight:600; font-size:22px; margin:42px 0 10px; scroll-margin-top:24px; }
+    h1 { font-family:var(--f-head); font-weight:var(--head-weight); text-transform:var(--head-case); line-height:1.15; font-size:clamp(30px,5vw,44px); letter-spacing:var(--head-track); margin:28px 0 6px; }
+    h2 { font-family:var(--f-head); font-weight:var(--head-weight); font-size:22px; letter-spacing:var(--head-track); margin:42px 0 10px; scroll-margin-top:24px; }
     .eff { color:var(--muted); font-size:14px; }
-    p, li { color:#20262f; }
+    p, li { color:var(--copy); }
+    html[data-theme="neo"] h1 { font-size:clamp(28px,5vw,46px); }
+    html[data-theme="neo"] h2 { font-size:20px; text-transform:none; }
     li { margin:4px 0; }
     .muted { color:var(--muted); font-size:14px; }
-    .tag { display:inline-block; background:#ff5a4e; color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 12px; border-radius:999px; margin-top:28px; }
+    .tag { display:inline-block; background:var(--tag-bg); color:var(--on-tag); font-family:var(--f-mono); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 12px; border-radius:999px; margin-top:28px; }
     .tag + h1 { margin-top:12px; }
     /* Fill-in placeholders: visible until replaced */
     .fill { background:var(--warn); border:1px dashed #d4a400; border-radius:4px; padding:0 4px; font-weight:600; }
 
     /* At a glance */
-    .glance { margin:32px 0 8px; padding:clamp(20px,4vw,28px); background:var(--blue-wash); border:1px solid #d3e2fb; border-radius:16px; }
+    .glance { margin:32px 0 8px; padding:clamp(20px,4vw,28px); background:var(--accent-wash); border:1px solid var(--accent-line); border-radius:16px; }
     .glance h2 { margin:0 0 16px; font-size:18px; }
     .steps { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; counter-reset:step; }
-    .steps li { counter-increment:step; background:#fff; border:1px solid #d3e2fb; border-radius:12px; padding:14px 14px 16px; margin:0; font-size:14px; line-height:1.5; }
-    .steps li::before { content:counter(step); display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; font-weight:700; font-size:13px; margin-bottom:10px; }
+    .steps li { counter-increment:step; background:var(--surface); border:1px solid var(--accent-line); border-radius:12px; padding:14px 14px 16px; margin:0; font-size:14px; line-height:1.5; }
+    .steps li::before { content:counter(step); display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-family:var(--f-mono); font-weight:700; font-size:13px; margin-bottom:10px; }
     .steps strong { display:block; color:var(--ink); font-size:15px; margin-bottom:2px; }
     .facts { display:flex; flex-wrap:wrap; gap:8px 20px; margin:16px 0 0; padding:0; list-style:none; font-size:14px; }
     .facts li { margin:0; }
-    .facts li::before { content:"✓ "; color:var(--blue); font-weight:700; }
+    .facts li::before { content:"✓ "; color:var(--accent); font-weight:700; }
     @media (max-width:560px) { .steps { grid-template-columns:1fr; } }
 
     /* Contents */
@@ -64,23 +87,45 @@
     .table-scroll { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
     table { width:100%; border-collapse:collapse; font-size:14px; min-width:560px; }
     th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--rule); }
-    th { font-weight:600; background:#f2f3f0; }
+    th { font-weight:600; background:var(--surface-2); color:var(--ink); }
+    td { color:var(--copy); }
     td:first-child { font-weight:600; white-space:nowrap; }
 
     /* Who can enter: highlighted card */
-    .who { margin:42px 0 8px; padding:clamp(20px,4vw,28px); background:#fff; border:2px solid var(--blue); border-radius:16px; box-shadow:0 8px 24px -16px rgba(47,111,228,.45); }
+    .who { margin:42px 0 8px; padding:clamp(20px,4vw,28px); background:var(--surface); border:2px solid var(--accent); border-radius:16px; box-shadow:0 8px 24px -16px var(--accent-glow); }
     .who h2 { margin:4px 0 12px; }
-    .who-kicker { display:inline-block; margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); }
+    .who-kicker { display:inline-block; margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-deep); font-family:var(--f-mono); }
     .l-te .who-kicker { letter-spacing:0; text-transform:none; font-size:13px; }
     .who-list { list-style:none; padding:0; margin:12px 0; display:grid; gap:10px; }
-    .who-list li { position:relative; margin:0; padding:10px 12px 10px 44px; border-radius:10px; background:#f6f8fb; }
-    .who-list li::before { position:absolute; left:12px; top:10px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:13px; font-weight:700; line-height:1; }
-    .who-list .yes::before { content:"✓"; background:#1f9d55; }
-    .who-list .no::before { content:"✕"; background:#e5484d; }
+    .who-list li { position:relative; margin:0; padding:10px 12px 10px 44px; border-radius:10px; background:var(--surface-2); }
+    .who-list li::before { position:absolute; left:12px; top:10px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; color:var(--on-mark); font-size:13px; font-weight:700; line-height:1; }
+    .who-list .yes::before { content:"✓"; background:var(--yes); }
+    .who-list .no::before { content:"✕"; background:var(--no); }
     .who .muted { margin:12px 0 0; }
-    .glance .who-link { display:inline-block; margin-top:14px; font-size:14px; font-weight:600; color:var(--blue); }
+    .glance .who-link { display:inline-block; margin-top:14px; font-size:14px; font-weight:600; color:var(--accent-deep); }
 
-    .notice { border-left:3px solid var(--blue); background:#fff; padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; }
+    /* Dates: inline highlight + timeline */
+    .dt { font-weight:700; color:var(--ink); background:var(--dt-bg); box-shadow:inset 0 -0.42em 0 var(--dt-mark); border-radius:3px; padding:0 3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+    .timeline { list-style:none; padding:0; margin:16px 0 14px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; position:relative; }
+    .timeline li { margin:0; position:relative; padding:16px 16px 18px; background:var(--surface); border:1px solid var(--rule); border-radius:14px; display:flex; flex-direction:column; gap:2px; }
+    .timeline li:not(:last-child)::after { content:"→"; position:absolute; right:-11px; top:50%; transform:translateY(-50%); width:20px; height:20px; display:grid; place-items:center; font-size:12px; border-radius:50%; background:var(--bg); color:var(--muted); border:1px solid var(--rule); z-index:1; }
+    .tl-k { font:700 11px/1.3 var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+    .l-te .tl-k { letter-spacing:0; text-transform:none; font-family:inherit; font-size:13px; }
+    .tl-date { font-family:var(--f-head); font-weight:var(--head-weight); font-size:15px; color:var(--ink); margin-top:6px; }
+    .tl-date b { display:block; font-size:44px; line-height:1; letter-spacing:-.02em; color:var(--accent-deep); }
+    .tl-day { font-size:13px; color:var(--muted); }
+    .tl-note { font-size:13.5px; line-height:1.5; color:var(--copy); margin-top:8px; }
+    .timeline .tl-close { border:2px solid var(--accent); box-shadow:0 10px 28px -18px var(--accent-glow); }
+    .timeline .tl-close .tl-k { color:var(--accent-deep); }
+    @media (max-width:560px) {
+      .timeline { grid-template-columns:1fr; }
+      .timeline li { display:grid; grid-template-columns:auto 1fr; column-gap:16px; align-items:center; }
+      .timeline li > * { grid-column:2; }
+      .timeline .tl-date { grid-column:1; grid-row:1 / span 4; margin:0; text-align:center; }
+      .timeline li:not(:last-child)::after { content:"↓"; right:auto; left:50%; top:auto; bottom:-11px; transform:translateX(-50%); }
+    }
+
+    .notice { border-left:3px solid var(--accent); background:var(--surface); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; }
     .notice p { margin:0; }
 
     /* ── Enriched header nav + site footer ── */
@@ -93,7 +138,7 @@
     .foot-brand { max-width:280px; }
     .foot-brand .tagline { margin:14px 0 0; font-size:13px; line-height:1.65; color:var(--muted); }
     .foot-cols { display:flex; gap:clamp(28px,5vw,56px); flex-wrap:wrap; }
-    .foot-col h4 { font-family:'Fraunces',serif; font-size:12px; font-weight:600; color:var(--ink); text-transform:uppercase; letter-spacing:.06em; margin:0 0 12px; }
+    .foot-col h4 { font-family:var(--f-mono); font-size:12px; font-weight:600; color:var(--ink); text-transform:uppercase; letter-spacing:.06em; margin:0 0 12px; }
     .foot-col a { display:block; color:var(--muted); text-decoration:none; font-size:14px; margin:8px 0; }
     .foot-col a:hover { color:var(--ink); }
     .foot-bottom { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:36px; padding-top:18px; border-top:1px solid var(--rule); font-size:13px; }
@@ -103,12 +148,20 @@
 
     /* Language switch */
     html[data-lang="te"] .l-en, html:not([data-lang="te"]) .l-te { display:none; }
-    .lang { display:inline-flex; gap:4px; padding:4px; margin-top:24px; background:#fff; border:1px solid var(--rule); border-radius:999px; }
+    .lang { display:inline-flex; gap:4px; padding:4px; margin-top:24px; background:var(--surface); border:1px solid var(--rule); border-radius:999px; }
     .lang button { font:inherit; font-size:14px; font-weight:600; color:var(--muted); background:transparent; border:0; border-radius:999px; padding:7px 16px; cursor:pointer; min-height:36px; }
     .lang button[lang="te"] { font-family:'Noto Sans Telugu','Inter',sans-serif; }
-    .lang button[aria-pressed="true"] { background:var(--blue); color:#fff; }
-    .lang button:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+    .lang button[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); }
     @media (prefers-reduced-motion: no-preference) { .lang button { transition:background-color .18s ease, color .18s ease; } }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:24px; }
+    .controls .lang { margin-top:0; }
+    .theme { display:inline-flex; gap:2px; padding:3px; border:1px solid var(--rule); border-radius:999px; background:var(--surface); }
+    .theme button { font:600 11px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); background:transparent; border:0; border-radius:999px; padding:9px 14px; min-height:32px; cursor:pointer; }
+    .theme button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+    @media (prefers-reduced-motion: no-preference) { .theme button, body { transition:background-color .2s ease, color .2s ease; } }
+    .logo-neo { display:none !important; }
+    html[data-theme="neo"] .logo-neo { display:block !important; }
+    html[data-theme="neo"] .logo-trust { display:none !important; }
     .lang-note { display:block; margin-top:8px; font-size:13px; color:var(--muted); }
     .l-te { font-family:'Noto Sans Telugu','Inter',system-ui,sans-serif; line-height:1.85; }
     .l-te h1, .l-te h2 { font-family:'Noto Sans Telugu',sans-serif; font-weight:700; letter-spacing:0; line-height:1.4; }
@@ -119,7 +172,7 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="/"><img src="/brand/nexara-logo.svg" alt="Nexara" style="height:34px;display:block"></a>
+      <a class="brand" href="/"><img class="logo-trust" src="/brand/nexara-logo.svg" alt="Nexara" style="height:34px;display:block"><img class="logo-neo" src="/brand/nexara-logo-reversed.svg" alt="Nexara" style="height:34px;display:block"></a>
       <nav class="nav-links" aria-label="Sections">
         <a href="/trust/academy">Academy</a>
         <a href="/trust/marketing">Marketing</a>
@@ -128,9 +181,15 @@
       </nav>
     </header>
 
-    <div class="lang" role="group" aria-label="Language / భాష">
-      <button type="button" data-set-lang="en" lang="en" aria-pressed="true">English</button>
-      <button type="button" data-set-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+    <div class="controls">
+      <div class="lang" role="group" aria-label="Language / భాష">
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-set-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+      </div>
+      <div class="theme" role="group" aria-label="Site style">
+        <button type="button" data-set-theme="neo" aria-pressed="true">Neo</button>
+        <button type="button" data-set-theme="trust" aria-pressed="false">Trust</button>
+      </div>
     </div>
     <noscript><style>.l-te { display:block !important; margin-top:64px; padding-top:32px; border-top:1px solid var(--rule); } .lang { display:none; }</style></noscript>
 
@@ -143,8 +202,8 @@
       <h2 id="glance-h">At a glance</h2>
       <ol class="steps">
         <li><strong>Follow</strong>Follow <a href="https://www.instagram.com/builtbynexara" rel="noopener">@builtbynexara</a> on Instagram.</li>
-        <li><strong>Comment</strong>Comment <b>WEBSITE</b> on the giveaway post by Tuesday 8 December, 11:59 PM IST.</li>
-        <li><strong>Random draw</strong>We pick one winner at random and announce them on Wednesday 9 December.</li>
+        <li><strong>Comment</strong>Comment <b>WEBSITE</b> on the giveaway post by <span class="dt">Tuesday 8 December, 11:59 PM IST</span>.</li>
+        <li><strong>Random draw</strong>We pick one winner at random and announce them on <span class="dt">Wednesday 9 December</span>.</li>
       </ol>
       <ul class="facts">
         <li>Free to enter</li>
@@ -177,11 +236,11 @@
     <p style="margin-top:28px">This giveaway (the &ldquo;Giveaway&rdquo;) is run by Nexara Private Limited (CIN U62012AP2026PTC126146), No. 1-83-14, MIG-IV, Sector 3, 1st Floor, M.V.P. Colony, Visakhapatnam, Andhra Pradesh 530017 (&ldquo;Nexara&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). By entering, you agree to these terms.</p>
 
     <h2 id="dates">1. Dates</h2>
-    <ul>
-      <li>Opens: Wednesday 2 December 2026, when the giveaway post is published</li>
-      <li>Closes: Tuesday 8 December 2026, 11:59 PM IST</li>
-      <li>Winner announced: Wednesday 9 December 2026 on @builtbynexara (post or story).</li>
-    </ul>
+    <ol class="timeline">
+      <li class="tl-open"><span class="tl-k">Opens</span><span class="tl-date"><b>2</b> December 2026</span><span class="tl-day">Wednesday</span><span class="tl-note">When the giveaway post is published</span></li>
+      <li class="tl-close"><span class="tl-k">Closes</span><span class="tl-date"><b>8</b> December 2026</span><span class="tl-day">Tuesday</span><span class="tl-note"><span class="dt">11:59 PM IST</span>. Last time to comment</span></li>
+      <li class="tl-win"><span class="tl-k">Winner announced</span><span class="tl-date"><b>9</b> December 2026</span><span class="tl-day">Wednesday</span><span class="tl-note">On @builtbynexara (post or story)</span></li>
+    </ol>
     <p>We don&rsquo;t count entries made after the closing time.</p>
 
     <section class="who" aria-labelledby="eligibility">
@@ -244,7 +303,7 @@
     <div class="notice"><p><strong>We only message from @builtbynexara.</strong> We will never ask for a password, OTP, bank details or any payment. If another account says you&rsquo;ve won, it&rsquo;s a scam. Please report it.</p></div>
     <ul>
       <li>We&rsquo;ll announce the winner on @builtbynexara and send them a direct message.</li>
-      <li>The winner must reply within <strong>2 days (48 hours)</strong> and give us:
+      <li>The winner must reply within <strong class="dt">2 days (48 hours)</strong> and give us:
         <ul>
           <li>Business name, owner&rsquo;s name, phone number and email</li>
           <li>Proof that the business exists, using one of the documents listed in <a href="#eligibility">Section 2</a></li>
@@ -309,8 +368,8 @@
       <h2 id="te-glance-h">ఒక్క చూపులో</h2>
       <ol class="steps">
         <li><strong>ఫాలో అవ్వండి</strong>Instagram లో <a href="https://www.instagram.com/builtbynexara" rel="noopener">@builtbynexara</a> ని ఫాలో అవ్వండి.</li>
-        <li><strong>కామెంట్ చేయండి</strong>గివ్‌అవే పోస్ట్ కింద మంగళవారం 8 డిసెంబర్, రాత్రి 11:59 (IST) లోపు <b>WEBSITE</b> అని కామెంట్ చేయండి.</li>
-        <li><strong>లక్కీ డ్రా</strong>ఒక విజేతను రాండమ్‌గా ఎంచుకుని, బుధవారం 9 డిసెంబర్ న ప్రకటిస్తాం.</li>
+        <li><strong>కామెంట్ చేయండి</strong>గివ్‌అవే పోస్ట్ కింద <span class="dt">మంగళవారం 8 డిసెంబర్, రాత్రి 11:59 (IST)</span> లోపు <b>WEBSITE</b> అని కామెంట్ చేయండి.</li>
+        <li><strong>లక్కీ డ్రా</strong>ఒక విజేతను రాండమ్‌గా ఎంచుకుని, <span class="dt">బుధవారం 9 డిసెంబర్</span> న ప్రకటిస్తాం.</li>
       </ol>
       <ul class="facts">
         <li>ఎంట్రీ ఉచితం</li>
@@ -343,11 +402,11 @@
     <p style="margin-top:28px">ఈ గివ్‌అవేను Nexara Private Limited (CIN U62012AP2026PTC126146), No. 1-83-14, MIG-IV, Sector 3, 1st Floor, M.V.P. Colony, విశాఖపట్నం, ఆంధ్రప్రదేశ్ 530017 (&ldquo;Nexara&rdquo;, &ldquo;మేము&rdquo;) నిర్వహిస్తోంది. ఎంట్రీ ఇవ్వడం ద్వారా మీరు ఈ నియమాలకు అంగీకరిస్తున్నారు.</p>
 
     <h2 id="te-dates">1. తేదీలు</h2>
-    <ul>
-      <li>ప్రారంభం: బుధవారం 2 డిసెంబర్ 2026, గివ్‌అవే పోస్ట్ పబ్లిష్ అయిన సమయం నుండి</li>
-      <li>ముగింపు: మంగళవారం 8 డిసెంబర్ 2026, రాత్రి 11:59 (IST)</li>
-      <li>విజేత ప్రకటన: బుధవారం 9 డిసెంబర్ 2026, @builtbynexara లో (పోస్ట్ లేదా స్టోరీ).</li>
-    </ul>
+    <ol class="timeline">
+      <li class="tl-open"><span class="tl-k">ప్రారంభం</span><span class="tl-date"><b>2</b> డిసెంబర్ 2026</span><span class="tl-day">బుధవారం</span><span class="tl-note">గివ్‌అవే పోస్ట్ పబ్లిష్ అయిన సమయం నుండి</span></li>
+      <li class="tl-close"><span class="tl-k">ముగింపు</span><span class="tl-date"><b>8</b> డిసెంబర్ 2026</span><span class="tl-day">మంగళవారం</span><span class="tl-note"><span class="dt">రాత్రి 11:59 (IST)</span></span></li>
+      <li class="tl-win"><span class="tl-k">విజేత ప్రకటన</span><span class="tl-date"><b>9</b> డిసెంబర్ 2026</span><span class="tl-day">బుధవారం</span><span class="tl-note">@builtbynexara లో (పోస్ట్ లేదా స్టోరీ)</span></li>
+    </ol>
     <p>ముగింపు సమయం తర్వాత వచ్చిన ఎంట్రీలను లెక్కలోకి తీసుకోము.</p>
 
     <section class="who" aria-labelledby="te-eligibility">
@@ -410,7 +469,7 @@
     <div class="notice"><p><strong>మేము @builtbynexara నుండి మాత్రమే మెసేజ్ చేస్తాం.</strong> పాస్‌వర్డ్, OTP, బ్యాంక్ వివరాలు లేదా ఎలాంటి చెల్లింపునూ మేము ఎప్పుడూ అడగము. వేరే అకౌంట్ నుండి &ldquo;మీరు గెలిచారు&rdquo; అని మెసేజ్ వస్తే, అది మోసం. దయచేసి రిపోర్ట్ చేయండి.</p></div>
     <ul>
       <li>విజేతను @builtbynexara లో ప్రకటించి, వారికి డైరెక్ట్ మెసేజ్ పంపుతాం.</li>
-      <li>విజేత <strong>2 రోజుల (48 గంటల)</strong> లోపు స్పందించి ఈ వివరాలు ఇవ్వాలి:
+      <li>విజేత <strong class="dt">2 రోజుల (48 గంటల)</strong> లోపు స్పందించి ఈ వివరాలు ఇవ్వాలి:
         <ul>
           <li>వ్యాపారం పేరు, యజమాని పేరు, ఫోన్ నంబర్, ఈమెయిల్</li>
           <li>వ్యాపారం నిజంగా ఉందని చూపించే రుజువు: <a href="#te-eligibility">సెక్షన్ 2</a> లో చెప్పిన వాటిలో ఏదైనా ఒకటి</li>
@@ -468,7 +527,7 @@
     <footer>
       <div class="foot-top">
         <div class="foot-brand">
-          <a class="brand" href="/"><img src="/brand/nexara-logo.svg" alt="Nexara" style="height:30px;display:block"></a>
+          <a class="brand" href="/"><img class="logo-trust" src="/brand/nexara-logo.svg" alt="Nexara" style="height:30px;display:block"><img class="logo-neo" src="/brand/nexara-logo-reversed.svg" alt="Nexara" style="height:30px;display:block"></a>
           <p class="tagline">Three forces, one operating standard — talent, growth, and AI software, built by Nexara Private Limited.</p>
 <p style="font-size:13px;line-height:1.8;margin-top:20px"><a href="tel:+919257535757">9257535757</a><br/><span>No. 1-83-14, MIG-IV, Sector 3, 1st Floor, M.V.P. Colony <br/>Visakhapatnam, Andhra Pradesh 530017<br/>CIN U62012AP2026PTC126146 · GSTIN 37AALCN7053N1ZR</span></p>
         </div>
@@ -518,6 +577,22 @@
         });
       });
       sync();
+
+      var tBtns = document.querySelectorAll('[data-set-theme]');
+      var links = document.querySelectorAll('a[href^="/trust/"]');
+      function syncTheme() {
+        var t = root.getAttribute('data-theme') || 'neo';
+        tBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)); });
+        links.forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/^\/(neo|trust)\//, '/' + t + '/')); });
+      }
+      tBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.setAttribute('data-theme', b.dataset.setTheme);
+          try { localStorage.setItem('nexara_theme', b.dataset.setTheme); } catch (e) {}
+          syncTheme();
+        });
+      });
+      syncTheme();
     })();
   </script>
 </body>
