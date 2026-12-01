@@ -4,7 +4,7 @@
 > Link it from the Instagram bio, the post caption and the "T&Cs apply" line in the reel.
 
 **Organiser:** Nexara Private Limited (CIN U62012AP2026PTC126146), No. 1-83-14, MIG-IV, Sector 3, 1st Floor, M.V.P. Colony, Visakhapatnam, Andhra Pradesh 530017 ("Nexara", "we", "us").
-**Giveaway:** "99 Followers Free Website Giveaway" (the "Giveaway"), run on Instagram at [@builtbynexara](https://www.instagram.com/builtbynexara).
+**Giveaway:** "100+ Followers Free Website Giveaway" (the "Giveaway"), run on Instagram at [@builtbynexara](https://www.instagram.com/builtbynexara).
 **Last updated:** 1 December 2026
 
 By entering, you agree to these terms.
@@ -37,7 +37,9 @@ Entries that don't meet these conditions are removed, even after the draw. We ma
 1. Follow [@builtbynexara](https://www.instagram.com/builtbynexara) on Instagram.
 2. Comment **WEBSITE** on the giveaway post.
 
-That's all. **You don't share any personal or business details to enter.** This Giveaway is our way of celebrating 99 followers, and your comment is your entry. Only the winner is asked for details later, to confirm they qualify (see Section 6).
+That's all. **You don't share any personal or business details to enter.** This Giveaway is purely our way of giving back. We have just crossed 100+ followers, our first milestone on our Instagram page, so we are celebrating by giving a website away. Your comment is your entry. Only the winner is asked for details later, to confirm they qualify (see Section 6).
+
+Our next milestone is **1,000+ followers**, and the giveaway then is planned to be **5 times bigger** than this one. Follow along so you don't miss it. 🙂 (This is our plan and not a promise of any specific prize.)
 
 You must keep following the account until the winner is announced.
 
