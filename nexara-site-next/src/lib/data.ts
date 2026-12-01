@@ -7,6 +7,8 @@ export const OFFICE_ADDRESS = `${OFFICE_STREET}, ${OFFICE_CITY}`;
 export const GOOGLE_ENTITY_URL = 'https://maps.google.com/?cid=5722580193382104004';
 export const GOOGLE_KGMID = '/g/11zf6hqkp8';
 export const INSTAGRAM_URL = 'https://www.instagram.com/builtbynexara';
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CcT7OcldsGpPEBM/review';
+export const FACEBOOK_URL = 'https://www.facebook.com/1188840744322939';
 
 export const DATA = {
   home: {
@@ -1068,12 +1070,14 @@ export const DATA = {
       street: OFFICE_STREET,
       city: OFFICE_CITY,
       full: OFFICE_ADDRESS,
+      reviewHref: GOOGLE_REVIEW_URL,
       mapsHref: 'https://www.google.com/maps/search/?api=1&query=Nexara+Private+Limited+1-83-14+MVP+Colony+Visakhapatnam+530017',
     },
     // Official profiles. Also emitted as Organization.sameAs so search engines tie them to this site.
     social: [
       { label: 'LinkedIn', href: 'https://www.linkedin.com/company/nexara-private-limited/' },
       { label: 'Instagram', href: INSTAGRAM_URL },
+      { label: 'Facebook', href: FACEBOOK_URL },
       { label: 'Google', href: GOOGLE_ENTITY_URL },
     ],
     neo: {

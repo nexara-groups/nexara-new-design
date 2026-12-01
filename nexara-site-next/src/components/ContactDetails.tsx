@@ -38,6 +38,9 @@ export default function ContactDetails({
         <a className="contact-details__directions" href={address.mapsHref} target="_blank" rel="noopener noreferrer">
           {label.directions} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
+        <a className="contact-details__directions" href={address.reviewHref} target="_blank" rel="noopener noreferrer">
+          Review us on Google <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
       </div>
     </div>
   );
