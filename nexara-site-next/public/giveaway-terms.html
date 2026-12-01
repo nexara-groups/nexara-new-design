@@ -19,7 +19,7 @@
       var t = new URLSearchParams(location.search).get('theme');
       t = t === 'neo' || t === 'trust' ? t : null;
       try { t = t || localStorage.getItem('nexara_theme'); } catch (e) {}
-      document.documentElement.setAttribute('data-theme', t === 'trust' ? 'trust' : 'neo');
+      document.documentElement.setAttribute('data-theme', t === 'neo' ? 'neo' : 'trust');
     })();
   </script>
   <link rel="icon" type="image/svg+xml" href="/brand/nexara-mark.svg" />
@@ -187,8 +187,8 @@
         <button type="button" data-set-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
       </div>
       <div class="theme" role="group" aria-label="Site style">
-        <button type="button" data-set-theme="neo" aria-pressed="true">Neo</button>
-        <button type="button" data-set-theme="trust" aria-pressed="false">Trust</button>
+        <button type="button" data-set-theme="neo" aria-pressed="false">Neo</button>
+        <button type="button" data-set-theme="trust" aria-pressed="true">Trust</button>
       </div>
     </div>
     <noscript><style>.l-te { display:block !important; margin-top:64px; padding-top:32px; border-top:1px solid var(--rule); } .lang { display:none; }</style></noscript>
@@ -581,7 +581,7 @@
       var tBtns = document.querySelectorAll('[data-set-theme]');
       var links = document.querySelectorAll('a[href^="/trust/"]');
       function syncTheme() {
-        var t = root.getAttribute('data-theme') || 'neo';
+        var t = root.getAttribute('data-theme') || 'trust';
         tBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)); });
         links.forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace(/^\/(neo|trust)\//, '/' + t + '/')); });
       }
