@@ -15,7 +15,7 @@ By entering, you agree to these terms.
 
 - Opens: **Wednesday 2 December 2026**, when the giveaway post is published
 - Closes: **Tuesday 8 December 2026, 11:59 PM IST**
-- Winner announced: **Wednesday 9 December 2026** on @builtbynexara (post or story).
+- Winner announced: **by Friday 11 December 2026** on @builtbynexara (post or story). We check every entry first, then draw.
 
 We don't count entries made after the closing time.
 
