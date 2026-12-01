@@ -171,7 +171,7 @@ export function About({ theme }: { theme: Theme }) {
                     <span className="nx-ab-tick" aria-hidden="true"><Tick /></span>
                     <span className="nx-ab-label">{row.label}</span>
                     <span className="nx-ab-value">{row.value}</span>
-                    <span className="nx-ab-state" key={found ? 'done' : 'miss'}>{found ? t(copy.hero.done) : t(copy.hero.pending)}</span>
+                    <span className="nx-ab-state" key={found ? 'done' : 'miss'}>{found ? t(copy.hero.done) : null}</span>
                   </li>
                 );
               })}

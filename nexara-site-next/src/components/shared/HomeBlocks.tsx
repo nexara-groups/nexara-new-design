@@ -10,7 +10,7 @@ import { voiced, divisionLabel, type Theme } from '@/lib/site';
 import { getSeo, routePath } from '@/lib/seo';
 import { ClientSpotlight } from './ClientSpotlight';
 import { ClientBench } from './ClientCard';
-import { CLIENTS, clientDomain, clientTeams, type ClientTeam, type ClientWork } from '@/lib/clients';
+import { CLIENTS, clientDomain, clientSlug, clientTeams, type ClientTeam, type ClientWork } from '@/lib/clients';
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
@@ -293,6 +293,15 @@ export function Builds({
     });
   }, [filter, clientKey, divisionId]);
 
+  // Deep link from other pages: /neo/customers#case-<client-slug> opens that client's case.
+  React.useEffect(() => {
+    const match = /^#case-(.+)$/.exec(decodeURIComponent(location.hash));
+    const target = match && filterClients('all').find((c) => clientSlug(c.name) === match[1]);
+    if (!target) return;
+    setSelectedUrl(target.url);
+    window.setTimeout(() => document.getElementById('builds')?.scrollIntoView({ block: 'start' }), 120);
+  }, []);
+
   const selected = clients.find((client) => client.url === selectedUrl) ?? defaultCase(clients);
   const filters: BuildFilter[] = ['all', 'marketing', 'labs'];
 
@@ -350,7 +359,7 @@ export function Builds({
                     onClick={() => setSelectedUrl(client.url)}
                   >
                     <span className="nx-builds-case-tab-logo">
-                      <img src={client.logo} alt="" {...imgSize(client.logo)} loading="lazy" decoding="async" />
+                      <img src={client.logo} alt={`${client.name} logo`} {...imgSize(client.logo)} loading="lazy" decoding="async" />
                     </span>
                     <span className="nx-builds-case-tab-copy">
                       <span className="nx-builds-case-tab-name">{client.name}</span>

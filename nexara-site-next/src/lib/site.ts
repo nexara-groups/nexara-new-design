@@ -145,6 +145,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       navLink('marketing'),
       { label: same('Website design'), page: 'marketing', anchor: 'presence', sub: true },
       navLink('labs'),
+      { label: same('Website development'), page: 'labs', detail: 'website-development', sub: true },
       { label: same('Products & SaaS'), page: 'labs', detail: 'products', sub: true },
       { label: same('Nexara Voice'), page: 'labs', detail: 'voice', sub: true },
       { label: same('AI & Automation'), page: 'labs', detail: 'ai-automation', sub: true },

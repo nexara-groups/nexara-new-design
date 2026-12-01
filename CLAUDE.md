@@ -38,6 +38,10 @@ See `nexara-site-next/docs/DEPLOY_RUNBOOK.md` for full details.
 
 Neo and Trust share one structure; only voice (Neo = Gen Z, Trust = corporate) and skin differ. Edit structure in `src/lib/site.ts`, chrome copy in `src/lib/copy.ts`, content in `src/lib/data.ts`. Never add a page/section to one theme only. See `nexara-site-next/docs/SITE_STRUCTURE.md`.
 
+## Page quality bar
+
+Never ship a page below the standard of what Nexara delivers. Every page needs at least one real interaction and one visual that explains the offer (picker, estimator, live demo, diagram, motion). A heading plus a card grid plus an FAQ is not a finished page. A generic template is a base, not the result. Check Neo and Trust, mobile, and `prefers-reduced-motion` before calling it done.
+
 ## Dev server
 
 ```bash

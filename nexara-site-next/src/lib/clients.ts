@@ -35,3 +35,6 @@ export function clientTeams(client: ClientWork): ClientTeam[] {
 }
 
 export const clientDomain = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+/** URL-safe id for a client, used by deep links such as /neo/customers#case-sri-engineering-works. */
+export const clientSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

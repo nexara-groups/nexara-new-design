@@ -324,7 +324,7 @@ test('about page: Field register, every ABOUT_FLOW block, no theme checks, no da
   assert.ok(/DATA\.contact\.legal/.test(src) || /legal\.cin/.test(src));
   for (const file of ['components/NeoSiteClient.tsx', 'components/TrustSiteClient.tsx']) assert.ok(read(file).includes('<About'), file);
   for (const theme of ['neo', 'trust']) {
-    for (const key of ['kicker', 'leave', 'record', 'pending', 'done']) assert.ok(copy.COPY.about.hero[key][theme], 'about.hero.' + key + ' ' + theme);
+    for (const key of ['kicker', 'leave', 'record', 'done']) assert.ok(copy.COPY.about.hero[key][theme], 'about.hero.' + key + ' ' + theme);
   }
 });
 

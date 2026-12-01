@@ -31,6 +31,7 @@ import {
 } from './LabsMap';
 import { LabsProducts } from './LabsShowcase';
 import { useMagnet } from './useHeroMotion';
+import { WebsiteDevelopment } from './WebsiteDevelopment';
 import { LabsHeroScene, statusLabel } from './LabsHeroScene';
 
 const LABS = DATA.sections.labs;
@@ -165,6 +166,7 @@ function LabsOverview({ theme, onOpen }: { theme: Theme; onOpen: (slug: string |
 }
 
 function CapabilityDetail({ theme, slug }: { theme: Theme; slug: string }) {
+  if (slug === 'website-development') return <WebsiteDevelopment theme={theme} />;
   const page = LABS.subpages.find((p) => p.slug === slug);
   if (!page) return null;
   const localFaqs = (LOCAL_FAQS[`labs/${slug}`] || []) as [string, string][];
@@ -203,6 +205,12 @@ function CapabilityDetail({ theme, slug }: { theme: Theme; slug: string }) {
                 ),
               )}
             </span>
+          )}
+          {(slug === 'products' || slug === 'ecommerce') && (
+            <p className="nx-lab-related">
+              <b>{voiced(COPY.websites.related.label, theme)}</b>
+              <Link prefetch={false} href={routePath(theme, 'labs', 'website-development')}>{voiced(COPY.websites.related.web, theme)}</Link>
+            </p>
           )}
           <p className="nx-lab-kicker" style={{ marginTop: '2rem' }}>{voiced(COPY.labs.products.covers, theme)}</p>
           <div className="nx-lab-cards">

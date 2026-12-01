@@ -636,3 +636,25 @@
 @media (prefers-reduced-motion: reduce) {
   .neo-guide-radial button { transition: none; }
 }
+
+/* ── Docked Neo (desktop). Default: he sits on the Ask Neo button. He trails the cursor only if the visitor says yes. ── */
+.neo-guide-follow {
+  position: fixed; right: 20px; bottom: 120px; width: min(230px, calc(100vw - 24px)); z-index: 102; padding: 12px 14px;
+  border-radius: 14px 14px 4px 14px; border: 1px solid rgba(204,255,0,.5); background: rgba(6,6,10,.96); color: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+.neo-guide-follow[hidden] { display: none; }
+.neo-guide-follow p { margin: 0 0 10px; font: 600 13px/1.35 var(--font-mono, monospace); color: #ccff00; }
+.neo-guide-follow div { display: flex; flex-wrap: wrap; gap: 8px; }
+.neo-guide-follow button {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(204,255,0,.5); background: transparent; color: #ccff00;
+  font: 600 12px/1 var(--font-mono, monospace); cursor: pointer; transition: background .15s, color .15s;
+}
+.neo-guide-follow button[data-follow="yes"] { background: #ccff00; color: #06060a; }
+.neo-guide-follow button:hover { background: rgba(204,255,0,.16); }
+.neo-guide-follow button[data-follow="yes"]:hover { background: #b8e600; }
+.neo-guide-follow button:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+.neo-guide-fab--follow[aria-pressed="true"] { background: #ccff00; color: #06060a; }
+.neo-guide-fab--follow[aria-pressed="true"]:hover { background: #b8e600; }
+.neo-guide-ui.is-touch .neo-guide-follow { display: none; }
+@media (prefers-reduced-motion: reduce) { .neo-guide-follow button { transition: none; } }

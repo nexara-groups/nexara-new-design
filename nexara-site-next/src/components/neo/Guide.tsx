@@ -114,6 +114,8 @@ function NeoGuide() {
   const hitRef      = React.useRef(null);
   const radialRef   = React.useRef(null);
   const shortcutsBtnRef = React.useRef(null);
+  const followRef   = React.useRef(null);
+  const followBtnRef = React.useRef(null);
   const tourRef     = React.useRef(null);
   const tourCountRef = React.useRef(null);
   const tourSkipRef  = React.useRef(null);
@@ -141,6 +143,8 @@ function NeoGuide() {
     const hitEl      = hitRef.current;
     const radialEl   = radialRef.current;
     const shortcutsBtn = shortcutsBtnRef.current;
+    const followCard = followRef.current;
+    const followBtn   = followBtnRef.current;
     const tourEl     = tourRef.current;
     const tourCountEl = tourCountRef.current;
     const tourSkipEl  = tourSkipRef.current;
@@ -180,6 +184,8 @@ function NeoGuide() {
       const textFrom = (node, selector) => clean(node?.querySelector(selector)?.textContent);
       const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
       let guideLive = false;
+      let following = false;        // desktop: false = docked on the Ask Neo button (default), true = trailing the cursor (the visitor said yes)
+      let settleDock = (_delay, _snap) => {};   // assigned by the desktop driver; menus, tours and the Ask panel call it to send him home
       // Declared up here because narrate/setInfo can run synchronously while ScrollTriggers are being created.
       let radialOpen = false;       // desktop radial menu (menuOpen is also true while it is open)
       let touring = false;          // guided tour running: hover/section/idle speech and cursor-follow stand down
@@ -1112,6 +1118,7 @@ function NeoGuide() {
       const closeMenu = () => {
         if (!menuOpen) return;
         menuOpen = false;
+        settleDock(0.3);
         guide.classList.remove("is-menu");
         if (radialOpen) { radialOpen = false; hideRadial(); return; }   // desktop: his bubble stays, only the arc goes
         engage(1500);
@@ -1316,10 +1323,12 @@ function NeoGuide() {
           fillSuggestions();
         }
         setTimeout(() => inputEl && inputEl.focus({ preventScroll: true }), 60);
+        settleDock(0);
       }
       function closeAsk() {
         if (!askOpen) return;
         askOpen = false;
+        settleDock(0);
         syncAway();
         panelEl.hidden = true;
         uiEl.classList.remove("is-asking");
@@ -1614,6 +1623,7 @@ function NeoGuide() {
       function endTour(finished) {
         if (!touring) return;
         touring = false;
+        settleDock(0.2);
         clearTimeout(tourT); clearTimeout(narrateT);
         window.removeEventListener("wheel", onTourCancel);
         window.removeEventListener("touchmove", onTourCancel);
@@ -1710,8 +1720,116 @@ function NeoGuide() {
         gsap.fromTo([bubble, tag], { autoAlpha: 0.55, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.18, overwrite: "auto" });
       };
 
+      // --- docked vs following. Docked: he sits on the Ask Neo button and explains each section as you scroll.
+      //     Scroll over him (or rest the cursor on him) and he asks to come along. Yes: he trails the cursor.
+      //     "Send Neo back" (the third button) or the card's No puts him back on his button. Remembered per session. ---
+      const FOLLOW_KEY = "nexara.guide.follow";
+      try { following = window.sessionStorage.getItem(FOLLOW_KEY) === "1"; } catch (_) {}
+      const persistFollow = () => { try { window.sessionStorage.setItem(FOLLOW_KEY, following ? "1" : "0"); } catch (_) {} };
+      let asking = false, askFollowT = 0, declinedAt = 0, dwellT = 0, dockPlaced = false;
+      const dockPoint = () => {
+        const svg = charWrap.querySelector(".neo-guide-char-svg");
+        const h = (svg && svg.getBoundingClientRect().height) || 96;
+        const perch = askOpen && panelEl && !panelEl.hidden;           // the Ask panel opens on his spot, so he perches on it
+        const r = (perch ? panelEl : askBtn)?.getBoundingClientRect();
+        if (!r || !r.width) return { x: window.innerWidth - 120, y: window.innerHeight - 140 };
+        const x = perch ? r.right - 96 : r.left + r.width / 2 - 40;
+        return { x: clamp(x, 12, window.innerWidth - 100), y: Math.max(80, r.top - h + 8) };
+      };
+      const syncFollowUi = () => {
+        guide.classList.toggle("is-docked", !following);
+        guide.classList.toggle("is-following", following);
+        if (followBtn) {
+          followBtn.setAttribute("aria-pressed", following ? "true" : "false");
+          const label = followBtn.querySelector(".neo-guide-fab-txt");
+          if (label) label.textContent = following ? "Send Neo back" : "Take Neo along";
+        }
+      };
+      settleDock = (delay = 0, snap = false) => {
+        if (following || touring || menuOpen || !guideLive) return;
+        const p = dockPoint();
+        charWrap.classList.add("is-flipped");
+        guide.classList.add("is-bubble-above");
+        if (snap || !dockPlaced) { gsap.set(charWrap, { x: p.x, y: p.y }); dockPlaced = true; }
+        else gsap.to(charWrap, { x: p.x, y: p.y, duration: 0.7, delay, ease: "power3.out", overwrite: "auto" });
+        gsap.to(spotlight, { autoAlpha: 0, duration: 0.2, overwrite: "auto" });
+      };
+      const hideFollowCard = () => {
+        asking = false; clearTimeout(askFollowT);
+        if (followCard) followCard.hidden = true;
+        guide.classList.remove("is-asking-follow");
+        gsap.to([bubble, tag], { autoAlpha: 1, duration: 0.25, overwrite: "auto" });
+      };
+      const askToFollow = () => {
+        if (following || asking || touring || menuOpen || askOpen || !guideLive || !followCard) return;
+        asking = true;
+        const p = dockPoint();
+        followCard.style.right = "20px";
+        followCard.style.bottom = `${Math.max(12, window.innerHeight - p.y + 10)}px`;
+        followCard.hidden = false;
+        guide.classList.add("is-asking-follow");
+        gsap.to([bubble, tag], { autoAlpha: 0, duration: 0.15, overwrite: "auto" });
+        try { express("hype"); wave(); } catch (_) {}
+        clearTimeout(askFollowT);
+        askFollowT = setTimeout(() => { declinedAt = performance.now(); hideFollowCard(); }, 10000);
+      };
+      const startFollow = () => {
+        hideFollowCard();
+        following = true; persistFollow(); syncFollowUi();
+        guide.classList.remove("is-bubble-above");
+        setInfo({ label: "your guide", line: "lead the way. i'll stay close." });
+        try { express("hype"); } catch (_) {}
+        gsap.to(spotlight, { autoAlpha: 1, duration: 0.3, overwrite: "auto" });
+        if (lastMX !== null) onMove({ clientX: lastMX, clientY: lastMY });
+      };
+      const dockNeo = (say = true) => {
+        hideFollowCard();
+        following = false; persistFollow(); syncFollowUi();
+        settleDock(0);
+        armsRest();
+        if (say) setInfo({ label: "your guide", line: "back on my spot. scroll over me and i'll come along again." });
+      };
+      const onFollowYes = () => startFollow();
+      const onFollowNo = () => { declinedAt = performance.now(); hideFollowCard(); setInfo({ label: "your guide", line: "no problem. i'll be right here." }); };
+      const onFollowBtn = () => (following ? dockNeo() : startFollow());
+      const onHitEnter = () => {
+        if (following) return;
+        clearTimeout(dwellT);
+        if (performance.now() - declinedAt < 60000) return;
+        dwellT = setTimeout(askToFollow, 900);
+      };
+      const onHitLeave = () => clearTimeout(dwellT);
+      const onHitWheel = () => { if (!following && performance.now() - declinedAt > 8000) askToFollow(); };
+      const onFollowKey = (e) => { if (e.key === "Escape" && asking) onFollowNo(); };
+      const followYesEl = followCard && followCard.querySelector("[data-follow='yes']");
+      const followNoEl = followCard && followCard.querySelector("[data-follow='no']");
+      followYesEl && followYesEl.addEventListener("click", onFollowYes);
+      followNoEl && followNoEl.addEventListener("click", onFollowNo);
+      followBtn && followBtn.addEventListener("click", onFollowBtn);
+      hitEl && hitEl.addEventListener("mouseenter", onHitEnter);
+      hitEl && hitEl.addEventListener("mouseleave", onHitLeave);
+      hitEl && hitEl.addEventListener("wheel", onHitWheel, { passive: true });
+      document.addEventListener("keydown", onFollowKey);
+      const onDockResize = () => settleDock(0, true);
+      window.addEventListener("resize", onDockResize, { passive: true });
+      const panelWatch = typeof ResizeObserver !== "undefined" && panelEl ? new ResizeObserver(() => settleDock(0)) : null;
+      panelWatch && panelWatch.observe(panelEl);
+      syncFollowUi();
+
       const onMove = (event) => {
         if (!guideLive) return;
+        // Docked (the default): he stays on his button and only his eyes follow the cursor. He trails the cursor
+        // only after the visitor says yes.
+        if (!following) {
+          lastMX = event.clientX; lastMY = event.clientY; lastMoveT = performance.now();
+          try {
+            if (hasFace && faceSvg) {
+              const fr = faceSvg.getBoundingClientRect();
+              look(clamp((event.clientX - (fr.left + fr.width / 2)) / 130, -1, 1), clamp((event.clientY - (fr.top + fr.height * 0.34)) / 130, -1, 1));
+            }
+          } catch (_) {}
+          return;
+        }
         // Cursor speed leans him into the move and feeds his energy; he settles
         // 140ms after the cursor stops.
         const nowM = performance.now();
@@ -1854,6 +1972,7 @@ function NeoGuide() {
       const showFollower = () => {
         guideLive = true; syncUi(); greet();
         guide.classList.remove("is-offscreen");
+        settleDock(0, true);
         gsap.to(guide, { autoAlpha: 1, duration: 0.28, ease: "power2.out", overwrite: true });
         gsap.to(spotlight, { autoAlpha: 1, duration: 0.28, overwrite: true });
       };
@@ -1894,13 +2013,24 @@ function NeoGuide() {
       gsap.set([bubble, tag], { autoAlpha: 1, x: 0, y: 0 });
       gsap.set(beacon, { width: 0 });
       gsap.set(spotlight, { autoAlpha: 0, top: 188 });
-      setInfo({ label: "your guide", line: "hi, i'm neo. i'll tag along and tell you what you're looking at." });
+      setInfo({ label: "your guide", line: following ? "hi, i'm neo. i'll tag along and tell you what you're looking at." : "hi, i'm neo. i'll explain each part as you scroll. scroll over me if you want me to come along." });
       window.addEventListener("mousemove", onMove, { passive: true });
       window.addEventListener("mouseleave", onLeave);
       window.addEventListener("click", onClick);
 
       return () => {
         window.removeEventListener("mousemove", onMove);
+        clearTimeout(askFollowT); clearTimeout(dwellT);
+        followYesEl && followYesEl.removeEventListener("click", onFollowYes);
+        followNoEl && followNoEl.removeEventListener("click", onFollowNo);
+        followBtn && followBtn.removeEventListener("click", onFollowBtn);
+        hitEl && hitEl.removeEventListener("mouseenter", onHitEnter);
+        hitEl && hitEl.removeEventListener("mouseleave", onHitLeave);
+        hitEl && hitEl.removeEventListener("wheel", onHitWheel);
+        document.removeEventListener("keydown", onFollowKey);
+        window.removeEventListener("resize", onDockResize);
+        panelWatch && panelWatch.disconnect();
+        guide.classList.remove("is-docked", "is-following", "is-asking-follow");
         window.removeEventListener("mouseleave", onLeave);
         window.removeEventListener("click", onClick);
         livelinessCleanup();
@@ -2105,7 +2235,15 @@ function NeoGuide() {
           <span ref={tourCountRef} className="neo-guide-tour-count" aria-live="polite"/>
           <button ref={tourSkipRef} type="button">Skip tour</button>
         </div>
+        <div ref={followRef} className="neo-guide-follow" role="dialog" aria-label="Neo can follow you" hidden>
+          <p>want me to come with you?</p>
+          <div>
+            <button type="button" data-follow="yes">Yes, come along</button>
+            <button type="button" data-follow="no">Stay here</button>
+          </div>
+        </div>
         <div className="neo-guide-fabs">
+          <button ref={followBtnRef} type="button" className="neo-guide-fab neo-guide-fab--follow" aria-pressed="false" aria-label="Let Neo follow your cursor, or send him back to his spot"><span className="neo-guide-fab-ico" aria-hidden="true">&#8599;</span><span className="neo-guide-fab-txt">Take Neo along</span></button>
           <button ref={shortcutsBtnRef} type="button" className="neo-guide-fab neo-guide-fab--menu" aria-haspopup="menu" aria-expanded="false" aria-label="Neo shortcuts: brief, call, WhatsApp, ask, tour"><span className="neo-guide-fab-ico" aria-hidden="true">+</span><span className="neo-guide-fab-txt">Shortcuts</span></button>
           <button ref={askBtnRef} type="button" className="neo-guide-fab neo-guide-fab--ask" aria-label="Ask Neo a question (press /)"><span className="neo-guide-fab-ico" aria-hidden="true">?</span><span className="neo-guide-fab-txt">Ask Neo</span></button>
         </div>

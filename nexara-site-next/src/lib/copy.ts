@@ -6,6 +6,80 @@ import type { Voiced } from './site';
 const v = (neo: string, trust: string): Voiced => ({ neo, trust });
 
 export const COPY = {
+  // Website development page (shared/WebsiteDevelopment.tsx). Timelines are the stated ones: Starter 2 weeks,
+  // E-commerce and Dynamic 3 to 6 weeks by scope, portals and ERP scoped after a conversation.
+  websites: {
+    kicker: v('Website development', 'Website development'),
+    hero: {
+      line1: v('Your website,', 'Business websites,'),
+      line2: v('live in weeks.', 'delivered in weeks.'),
+      lead: v(
+        'Starter sites go live in 2 weeks. Stores and dynamic sites take 3 to 6 weeks, depending on scope. Built in Vizag, quoted per project.',
+        'Starter websites are delivered in 2 weeks. Online stores and dynamic websites take 3 to 6 weeks, depending on scope. Delivered from Visakhapatnam and quoted per engagement.',
+      ),
+      cta: v('Shape your site', 'Define your scope'),
+      alt: v('WhatsApp us', 'Enquire on WhatsApp'),
+      caption: v('Live preview. Tap a pack.', 'Live preview. Select a pack.'),
+      previewLabel: v('Website preview', 'Website preview'),
+    },
+    packs: {
+      starter: { name: v('Starter', 'Starter'), time: v('2 weeks', '2 weeks'), line: v('A clean business site of 5 to 10 pages, built for phones, with WhatsApp and an enquiry form.', 'A business website of 5 to 10 pages, mobile-ready, with WhatsApp and enquiry channels.') },
+      ecommerce: { name: v('E-commerce', 'E-commerce'), time: v('3 to 6 weeks, by scope', '3 to 6 weeks, by scope'), line: v('Sell online. Catalogue, cart, checkout and an admin to run orders.', 'An online store with catalogue, cart, checkout and an administration area for orders.') },
+      dynamic: { name: v('Dynamic website', 'Dynamic website'), time: v('3 to 6 weeks, by scope and pages', '3 to 6 weeks, by scope and pages'), line: v('A site you control. Login and modules your team manages without calling us.', 'A website with login and managed modules, controlled by your team without developer involvement.') },
+      portal: { name: v('Internal portals', 'Internal portals'), time: v('Scoped after a call', 'Scoped after a conversation'), line: v('One place for your team: logins, roles, dashboards and workflows.', 'Staff portals with authentication, roles, dashboards and workflow support.') },
+      erp: { name: v('ERP systems', 'ERP systems'), time: v('Scoped after a call', 'Scoped after a conversation'), line: v('Software built around how your departments really run, one module at a time.', 'Operational software modelled on your departments and processes, delivered module by module.') },
+    },
+    studio: {
+      kicker: v('Scope studio', 'Scope studio'),
+      title: v('Shape it. Watch it build.', 'Define the scope. See it take shape.'),
+      body: v('Move the slider, switch things on, and the preview and timeline follow. Then send the scope to us on WhatsApp.', 'Set the page count and the functionality you need. The preview and timeline update, and you can send the scope to us on WhatsApp.'),
+      pages: v('Pages', 'Pages'),
+      pagesHint: v('Starter covers 5 to 10.', 'Starter covers 5 to 10 pages.'),
+      features: v('What goes in', 'Required functionality'),
+      fits: v('Best fit', 'Recommended pack'),
+      time: v('Timeline', 'Timeline'),
+      level: v('Scope level', 'Scope level'),
+      levels: { light: v('Light', 'Light'), moderate: v('Moderate', 'Moderate'), heavy: v('Heavy', 'Heavy') },
+      weeksFixed: v('{n} weeks', '{n} weeks'),
+      weeksRange: v('About {n} weeks. Stated range: {min} to {max}.', 'About {n} weeks. Stated range: {min} to {max} weeks.'),
+      stagesNote: v('The shape of a project, not a calendar.', 'The typical shape of an engagement, not a calendar.'),
+      stages: { frame: v('Frame', 'Frame'), scope: v('Scope', 'Scope'), build: v('Build', 'Build'), review: v('Review', 'Review'), launch: v('Launch', 'Launch') },
+      note: v('This is scope, not a price. Every project is quoted after a short chat, in writing.', 'This indicates scope, not price. Every engagement is quoted in writing after an initial conversation.'),
+      send: v('Send this scope on WhatsApp', 'Send this scope on WhatsApp'),
+      talk: v('Or talk it through', 'Or discuss it first'),
+      summary: v('Preview: {pack}, about {pages} pages.', 'Preview: {pack}, approximately {pages} pages.'),
+    },
+    proof: {
+      kicker: v('Built, live, clickable', 'Delivery proof'),
+      title: v('The same packs, shipped.', 'The same packs, delivered.'),
+      live: v('Open live site', 'Open live site'),
+      profile: v('Client profile', 'Client profile'),
+      use: v('Use this pack', 'Use this pack'),
+      none: v('Scoped per client. Tell us about yours.', 'Scoped per client. Share your requirements.'),
+    },
+    method: {
+      kicker: v('How it runs', 'Method'),
+      title: v('Three steps. In this order.', 'Three steps, in a fixed order.'),
+      s1: { title: v('Frame it', 'Frame the problem'), body: v('We ask what the site has to do for your business. Customers, enquiries, sales.', 'We establish what the website must achieve for the business: customers, enquiries and sales.') },
+      s2: { title: v('Scope it', 'Agree the scope'), body: v('Pages, features and timeline, agreed in writing before anyone builds.', 'Pages, features and timeline, agreed in writing before development begins.') },
+      s3: { title: v('Build and launch', 'Build and launch'), body: v('You review it before it goes live. Tested before every launch.', 'The client reviews it before release. Tested before every launch.') },
+    },
+    related: {
+      label: v('Keep reading', 'Related'),
+      web: v('Website development', 'Website development'),
+      ecommerce: v('E-commerce and product sites', 'E-commerce and product sites'),
+      products: v('SaaS and portals', 'SaaS and portals'),
+      work: v('Client work', 'Delivery proof'),
+      cost: v('What decides website cost', 'What decides website cost'),
+      checklist: v('Hiring a website company: the checklist', 'Hiring a website company: a checklist'),
+    },
+    cta: {
+      title: v('Got a site in mind?', 'Discuss your website.'),
+      body: v('Tell us what you need on WhatsApp or through the form. We reply with a written estimate.', 'Share your requirements on WhatsApp or through the form. A written estimate follows.'),
+      primary: v('Message on WhatsApp', 'Enquire on WhatsApp'),
+      secondary: v('Use the form', 'Use the contact form'),
+    },
+  },
   labs: {
     heroLede: v(
       'SaaS, products, integrations and AI where it fits. Four products you can open today.',
@@ -27,7 +101,7 @@ export const COPY = {
     },
     modules: {
       kicker: v('What we build', 'Capabilities'),
-      title: v('Five builds, mapped to layers.', 'Five capabilities, mapped to layers.'),
+      title: v('Six builds, mapped to layers.', 'Six capabilities, mapped to layers.'),
       open: v('Open', 'Open'),
     },
     stages: {
@@ -85,7 +159,6 @@ export const COPY = {
       kicker: v('About Nexara', 'About Nexara'),
       leave: v('Every fact on this page can be checked.', 'Every fact on this page can be verified.'),
       record: v('Company register', 'Company register'),
-      pending: v('Unchecked', 'Unverified'),
       done: v('Checked', 'Verified'),
     },
     story: { kicker: v('Our story', 'Company background') },

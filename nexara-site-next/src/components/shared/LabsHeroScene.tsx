@@ -67,7 +67,7 @@ export function LabsHeroScene({ theme }: { theme: Theme }) {
                     <em>{statusLabel(p.status, theme)}</em>
                   </div>
                   <div className="nx-lab-glass">
-                    <img src={p.shot} alt="" {...imgSize(p.shot)} decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} />
+                    <img src={p.shot} alt={`${p.name} screenshot`} {...imgSize(p.shot)} decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} />
                   </div>
                 </div>
               </div>

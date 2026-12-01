@@ -153,7 +153,7 @@ export function Proof({ theme, detail }: { theme: Theme; detail: string | null }
               {wall.map((item) => (
                 <li key={item.url}>
                   <a className="nx-pf-frame" href={item.url} target="_blank" rel="noopener noreferrer">
-                    <span className="nx-pf-why-logo nx-pf-frame-logo"><img src={item.logo} alt="" loading="lazy" decoding="async" /></span>
+                    <span className="nx-pf-why-logo nx-pf-frame-logo"><img src={item.logo} alt={`${item.name} logo`} loading="lazy" decoding="async" /></span>
                     <span className="nx-pf-label">{item.name}</span>
                   </a>
                 </li>

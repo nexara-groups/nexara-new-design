@@ -7,18 +7,28 @@ const { DATA, GOOGLE_ENTITY_URL, GOOGLE_KGMID, INSTAGRAM_URL, OFFICE_ADDRESS } =
 const source = fs.readFileSync(new URL('../src/lib/seo.ts', import.meta.url), 'utf8').replace("import { DATA, GOOGLE_ENTITY_URL, GOOGLE_KGMID } from './data';", 'const DATA = ' + JSON.stringify(DATA) + '; const GOOGLE_ENTITY_URL = ' + JSON.stringify(GOOGLE_ENTITY_URL) + '; const GOOGLE_KGMID = ' + JSON.stringify(GOOGLE_KGMID) + ';').replace(/import \{ BLOG_POSTS[^\n]*\n/, "const BLOG_POSTS = [], BLOG_DESCRIPTION = '';\n");
 const { getSeo, getRoutes, getStructuredData, getBlogPostStructuredData, getBlogIndexStructuredData, pageUrl, LOCAL_FAQS } = await moduleOf(source);
 test('all existing detail pages and intake links have valid metadata', () => {
- const routes = getRoutes(); assert.equal(routes.length, 52); // +8 labs products × 2 themes; academy-sports merged into forms
+ const routes = getRoutes(); assert.equal(routes.length, 54); // +8 labs products × 2 themes; academy-sports merged into forms; +1 website-development × 2 themes
  for (const route of routes) { const seo=getSeo(route); assert.equal(seo.valid,true,route.path); assert.ok(seo.title.includes('Nexara')); assert.ok(seo.description.length>80); }
  for(const theme of ['trust','neo']) assert.equal(routes.some(r=>r.path===theme+'/academy/internships'), false);
  for(const theme of ['trust','neo']) for (const slug of ['voice','agency','grow','forms','lms','hr','billing','workflows']) {
    assert.ok(routes.some(r=>r.path===`${theme}/labs/${slug}`), `${theme}/labs/${slug}`);
  }
 });
+test('website development is a Labs route in both themes, canonical to Neo, with its own title and FAQ', () => {
+ for (const theme of ['neo','trust']) assert.ok(getRoutes().some(r=>r.path===`${theme}/labs/website-development`), theme);
+ const neo = getSeo({theme:'neo',page:'labs',detail:'website-development'});
+ assert.equal(neo.valid, true);
+ assert.equal(neo.title, 'Website Development Company in Vizag | Nexara');
+ assert.equal(getSeo({theme:'trust',page:'labs',detail:'website-development'}).canonical, neo.canonical);
+ assert.notEqual(neo.title, getSeo({theme:'neo',page:'labs',detail:'ecommerce'}).title, 'ecommerce page must not compete on the same title');
+ assert.ok(LOCAL_FAQS['labs/website-development'].length >= 4);
+ assert.ok(!/—/.test(JSON.stringify(LOCAL_FAQS['labs/website-development'])), 'em dash in website-development FAQ');
+});
 test('Trust duplicates consolidate to Neo and contact intents consolidate to contact', () => {
  assert.equal(getSeo({theme:'trust',page:'academy',detail:null}).canonical,'https://nexaragroups.com/neo/academy');
  assert.equal(getSeo({theme:'trust',page:'contact',detail:'academy'}).canonical,'https://nexaragroups.com/neo/contact');
  assert.equal(getSeo({theme:'neo',page:'home',detail:null}).canonical,'https://nexaragroups.com');
- assert.equal(new Set(getRoutes().map(r=>getSeo(r).canonical)).size,22);
+ assert.equal(new Set(getRoutes().map(r=>getSeo(r).canonical)).size,23);
  for (const route of getRoutes()) {
    const canonical = getSeo(route).canonical;
    assert.equal(canonical, pageUrl(new URL(canonical).pathname), canonical);

@@ -148,7 +148,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: 'p', text: "Sites need updates, fixes and new pages. Ask whether support is included for a period, and what it costs after that." },
       { type: 'h2', text: 'How we quote' },
       { type: 'p', text: "We price a website by its scope: the pages, the features and the identity work. We agree that scope in writing before work starts, so the number does not move without a reason you have approved. For a fuller list of questions, read [a checklist for hiring a website company in Vizag](/blog/website-development-company-visakhapatnam-checklist)." },
-      { type: 'p', text: "To get a scoped quote for your site, see [website development in Visakhapatnam](/neo/marketing) or [send us a brief](/neo/contact)." },
+      { type: 'p', text: "To get a scoped quote for your site, see [website development in Visakhapatnam](/neo/labs/website-development) or [send us a brief](/neo/contact)." },
     ],
   }),
   post({
@@ -267,7 +267,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ] },
       { type: 'h2', text: 'Using the list' },
       { type: 'p', text: 'Take it to the first call with two or three companies. Notice who answers directly and who changes the subject. A developer who is comfortable with these questions has probably had them before, and answered them well.' },
-      { type: 'p', text: 'If you want to see how we answer them, [talk to us](/neo/contact) or look at [the work we have shipped](/neo/customers) for businesses in Visakhapatnam and across Andhra Pradesh.' },
+      { type: 'p', text: 'If you want to see how we answer them, [talk to us](/neo/contact) or look at [the work we have shipped](/neo/customers) for businesses in Visakhapatnam and across Andhra Pradesh. Our [website development packs and timelines](/neo/labs/website-development) are set out in full.' },
     ],
   }),
   post({

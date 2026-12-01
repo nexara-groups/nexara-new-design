@@ -103,7 +103,7 @@ export function ClientSpotlight({ theme }: { theme: Theme }) {
               aria-current={i === active ? 'true' : undefined}
               onClick={() => go(i)}
             >
-              <span className="nx-spot-thumb-logo" aria-hidden="true"><img src={c.logo} alt="" {...imgSize(c.logo)} loading="lazy" decoding="async" /></span>
+              <span className="nx-spot-thumb-logo" aria-hidden="true"><img src={c.logo} alt={`${c.name} logo`} {...imgSize(c.logo)} loading="lazy" decoding="async" /></span>
               <b aria-hidden="true">{c.name}</b>
               <span aria-hidden="true">{c.sector}</span>
             </button>

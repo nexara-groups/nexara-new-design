@@ -66,6 +66,17 @@
         "cd nexara-site-next && npx wrangler dev --port 8787 --ip 127.0.0.1"
       ],
       "port": 8787
+    },
+    {
+      "name": "nexara-site-next",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "nexara-site-next",
+        "run",
+        "dev"
+      ],
+      "port": 3000
     }
   ]
 }

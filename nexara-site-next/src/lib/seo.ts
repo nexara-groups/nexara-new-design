@@ -25,7 +25,8 @@ const pages: Record<string, [string, string, string, string]> = {
   labs: ['Software Development Company in Visakhapatnam | Nexara', 'Nexara Labs builds software in Vizag: Nexara Voice, Agency OS, Academy & Sports apps, HappyGrow, custom SaaS and AI workflows.', 'Custom software, portals and SaaS in Visakhapatnam', 'Nexara Labs ships software that runs operations: Nexara Voice, Agency OS, Academy & Sports apps (Happy Forms registration), HappyGrow, inventory and catalogue tools, plus learning, HR, billing and workflow builds. Architecture, development, QA and launch sit under one Product Studio.'],
   'labs/products': ['Custom SaaS & B2B Software Development in Vizag | Nexara', 'Custom SaaS and B2B portals built in Vizag with Next.js, React, Node.js and Python. We agree users, workflows, integrations and delivery scope with you.', 'SaaS and B2B software development in Vizag', 'We build the product around the workflows your users actually need: login, operational dashboards, business portals and connected systems. Nexara in Visakhapatnam scopes the product, its integrations and the road from build to handover.'],
   'labs/ai-automation': ['AI Automation & Integration in Visakhapatnam | Nexara', 'AI automation in Visakhapatnam: retrieval, agents, document AI and integrations, with evaluation, guardrails and human review where they matter.', 'AI automation for businesses in Visakhapatnam', 'We use retrieval, agent workflows and document AI when they solve a specific operational problem. The data sources, integrations, evaluation and review controls get scoped together with the software.'],
-  'labs/ecommerce': ['E-commerce & Website Development in Visakhapatnam | Nexara', 'E-commerce and product websites in Visakhapatnam: catalogues, model directories, calculators and quote flows. Live example: Sri Engineering Works.', 'E-commerce and product sites in Visakhapatnam', 'Nexara builds product catalogues, model directories, calculators and enquiry flows for businesses in Visakhapatnam that sell considered purchases. We learn the business first, prototype with you, and build only what it needs.'],
+  'labs/website-development': ['Website Development Company in Vizag | Nexara', 'Websites, e-commerce and portals built in Vizag. Starter sites live in 2 weeks, larger builds in 3 to 6 weeks. Scoped and quoted per project.', 'Website development in Visakhapatnam', 'Starter websites in 2 weeks. E-commerce and dynamic websites in 3 to 6 weeks, depending on scope. Internal portals and ERP systems are scoped after a conversation. Every project is quoted per engagement.'],
+  'labs/ecommerce': ['E-commerce & Product Sites in Visakhapatnam | Nexara', 'E-commerce and product websites in Visakhapatnam: catalogues, model directories, calculators and quote flows. Live example: Sri Engineering Works.', 'E-commerce and product sites in Visakhapatnam', 'Nexara builds product catalogues, model directories, calculators and enquiry flows for businesses in Visakhapatnam that sell considered purchases. We learn the business first, prototype with you, and build only what it needs.'],
   'labs/delivery': ['Software Build, QA & Delivery in Vizag | Nexara', 'How we deliver software in Vizag: architecture, iterative development, QA, launch, monitoring and a clear support handover.', 'Software development from scope to launch in Vizag', 'A software project needs more than code. Before launch we define the architecture, development stages, QA, hosting, access controls and monitoring, and agree who handles support or handover.'],
   'labs/voice': ['Nexara Voice | AI Voice Agent Console in Vizag', 'Nexara Voice is an AI voice-agent console built in Visakhapatnam: campaigns, live calls, transcripts and a knowledge base, in Telugu and English.', 'AI voice agents operated from one console', 'Nexara Voice is the agent console Nexara Labs builds and runs for AI voice outreach. It covers campaigns, live calls, transcripts, prompts, knowledge base and workspace administration.'],
   'labs/agency': ['Agency OS | Project Support Portal by Nexara', 'Agency OS is Nexara’s support and project portal: pipeline, proposals, quotes, projects, tasks, approvals and a client portal for updates.', 'One workspace for pipeline to client updates', 'Agency OS is the sign-in workspace Nexara Labs operates for pipeline, proposals, quotes, projects, tasks, approvals and a client portal so project updates stay in one place.'],
@@ -48,6 +49,7 @@ const PAGE_KEYWORDS: Record<string, string> = {
   marketing: 'websites in vizag, website development in Visakhapatnam, web design Vizag, digital marketing agency Visakhapatnam, SEO company Vizag, Google listing Vizag, best website designers Visakhapatnam, local SEO Vizag',
   labs: 'software company in Vizag, software development Visakhapatnam, Nexara Labs, Nexara Voice, Agency OS, Academy & Sports apps, Happy Forms, HappyGrow, custom SaaS Vizag, registration software, AI voice agents, web application developers Vizag',
   'labs/products': 'custom SaaS Vizag, B2B software development Visakhapatnam, web applications Vizag, Next.js software developers, React TypeScript portal development, business software Vizag',
+  'labs/website-development': 'website development company Vizag, website development Visakhapatnam, business website Vizag, web design company Visakhapatnam, dynamic website development Vizag, ERP and portal development Visakhapatnam',
   'labs/ecommerce': 'e-commerce website development Visakhapatnam, product catalog website Vizag, Sri Engineering Works, inventory tracking web app, custom calculator developers Vizag, online store development Vizag',
   'labs/ai-automation': 'AI automation Visakhapatnam, AI voice agents Vizag, RAG document AI developers, Python LLM integration Vizag, business automation software',
   'labs/voice': 'Nexara Voice, AI voice agent console, Telugu voice agent, English voice outreach, automated calling software, AI voice bot Vizag, customer outreach console',
@@ -93,6 +95,12 @@ const BRAND_NOT_SAME_Q = 'Is Nexara the same as Nexara Soft or the Nexara crypto
 const BRAND_NOT_SAME_A = 'No. Nexara Private Limited (nexaragroups.com, Visakhapatnam) has no connection with other businesses that use the name Nexara, including nexara.ru (a speech API), nexara.in, nexara.ai, Nexara Soft Private Limited (Hyderabad) or any cryptocurrency token called Nexara. The name is sometimes misspelled Nexera or Nexora.';
 
 export const LOCAL_FAQS: Record<string, [string, string][]> = {
+  'labs/website-development': [
+    ['How long does a website take?', 'A Starter website of 5 to 10 pages takes 2 weeks. E-commerce and dynamic websites take 3 to 6 weeks, depending on scope and the number of pages. Internal portals and ERP systems are scoped after a conversation.'],
+    ['How much does a website cost?', 'It depends on the scope, so Nexara quotes each project. The main factors are the number of pages or modules, design, logins and roles, payments and integrations, who provides the content, and post-launch support. Message us on WhatsApp or email for a written estimate.'],
+    ['Which pack should I choose?', 'Starter if you need an online presence. Dynamic website if you want login and modules your team manages. E-commerce if you sell products online. Internal portals and ERP systems if the need is operational software.'],
+    ['What do you need from me to start?', 'A short conversation about what the site must do, plus your content and images, or an agreement that Nexara helps with them. A written scope is agreed before development begins.'],
+  ],
   'labs/ecommerce': [
     ['Do you build e-commerce websites in Visakhapatnam?', 'Yes. Nexara builds e-commerce and product sites: catalogues, model directories, calculators, quote and site-survey flows, and a blog. We agree the scope in writing before work starts.'],
     ['How do you approach an e-commerce or product site?', 'We start by understanding how your business sells, then build more than one prototype so you can react to something real. We deliver what the business needs and leave out what it does not.'],
@@ -305,7 +313,17 @@ export function getStructuredData(route: Pick<Route, 'theme' | 'page' | 'detail'
     graph.push({ '@type': 'BreadcrumbList', '@id': `${seo.canonical}#breadcrumb`, itemListElement: items });
     graph.find(node => node['@id'] === webPageId)!.breadcrumb = { '@id': `${seo.canonical}#breadcrumb` };
   }
-  if (sections[route.page]) graph.push({ '@type': 'Service', '@id': `${seo.canonical}#service`, name: seo.heading, description: seo.body, url: seo.canonical, provider: { '@id': organizationId }, areaServed: organization.areaServed, mainEntityOfPage: { '@id': webPageId } });
+  if (sections[route.page]) {
+    // Website development lists its packs as an offer catalogue. No prices: every project is quoted after a conversation.
+    const packs = route.page === 'labs' && route.detail === 'website-development'
+      ? DATA.sections.labs.subpages.find((item) => item.slug === 'website-development')?.cards.filter((card) => card.title !== 'How we price it')
+      : undefined;
+    graph.push({
+      '@type': 'Service', '@id': `${seo.canonical}#service`, name: seo.heading, description: seo.body, url: seo.canonical,
+      provider: { '@id': organizationId }, areaServed: organization.areaServed, mainEntityOfPage: { '@id': webPageId },
+      ...(packs ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Website development packs', itemListElement: packs.map((card) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: card.title, description: card.trust } })) } } : {}),
+    });
+  }
 
   // Software product schema for Nexara Labs products (Nexara Voice, Agency OS, HappyGrow, etc.)
   if (route.page === 'labs' && route.detail) {
