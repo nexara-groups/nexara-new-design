@@ -733,10 +733,12 @@ function NeoGuide() {
       //     no-pressure lines. On desktop a later hover takes over; on mobile the
       //     bubble auto-collapses so it never sits on the copy. ---
       let narrateT;
+      let beatInfo = null;   // the line for the part of the page you're on; desktop reactions hand back to it
       const narrate = (key, label, line, mood) => {
         if (touring || key === lastKey) return;        // the tour owns the bubble while it runs               // only on a real beat change
         lastKey = key;
         activeInfo = { label, line };
+        beatInfo = activeInfo;
         setInfo(activeInfo);
         if (bubble) bubble.textContent = line;
         if (tag)    tag.textContent    = label;
@@ -764,6 +766,27 @@ function NeoGuide() {
           onEnterBack: () => narrate(n.key, n.label, n.line, n.mood),
         }));
       });
+
+      // Home hero: one beat per chapter, matched to the chapter's own scroll window (data-from / data-to).
+      const heroNarrEl = isDesktopFollower ? document.querySelector(".neo-hero-runway:not(.neo-hero-runway--detail)") : null;
+      if (heroNarrEl) {
+        const heroBeats = [
+          { from: 0,    key: "hero-nexara",    label: "hello",      mood: "hype",  line: "hi, i'm neo. scroll and i'll explain each part. click me for shortcuts, or drag me along." },
+          { from: 0.1,  key: "hero-premise",   label: "the premise", mood: "smirk", line: "one company, three teams. they share one way of working, so nothing gets lost between them." },
+          { from: 0.25, key: "hero-academy",   label: "academy",    mood: "money", line: "Academy trains engineers on real projects. a mentor reviews every one before it counts." },
+          { from: 0.45, key: "hero-labs",      label: "labs",       mood: "hype",  line: "Labs builds the software: custom apps, SaaS, AI where it actually earns its place." },
+          { from: 0.63, key: "hero-marketing", label: "marketing",  mood: "hype",  line: "Marketing gets you found: website first, then search, then ads. in that order." },
+          { from: 0.84, key: "hero-begin",     label: "your move",  mood: "money", line: "that's the shape of it. start a brief, or keep scrolling for the work." },
+        ];
+        triggers.push(ScrollTrigger.create({
+          trigger: heroNarrEl, start: "top top", end: "bottom bottom",
+          onUpdate: (self) => {
+            let b = heroBeats[0];
+            for (const h of heroBeats) if (self.progress >= h.from) b = h;
+            narrate(b.key, b.label, b.line, b.mood);
+          },
+        }));
+      }
 
       // Divisions: three panels inside one pinned rail — fire per active panel
       // (same order as DATA.sections, which the rail renders).
@@ -794,9 +817,19 @@ function NeoGuide() {
         try { if (mood) express(mood); } catch (_) {}
         clearTimeout(narrateT);
         gsap.fromTo([bubble, tag], { autoAlpha: 0.5, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.22, overwrite: "auto" });
-        if (!isDesktopFollower || hold) {
-          narrateT = setTimeout(() => { if (!menuOpen) gsap.to([bubble, tag], { autoAlpha: 0, y: 8, duration: 0.3, overwrite: "auto" }); }, hold || 4200);
+        if (isDesktopFollower) {
+          // Desktop keeps his bubble up: after the quip he goes back to explaining where you are.
+          if (hold && beatInfo) {
+            narrateT = setTimeout(() => {
+              if (menuOpen || touring || !guideLive) return;
+              activeInfo = beatInfo;
+              setInfo(beatInfo);
+              gsap.fromTo([bubble, tag], { autoAlpha: 0.6, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.22, overwrite: "auto" });
+            }, hold);
+          }
+          return;
         }
+        narrateT = setTimeout(() => { if (!menuOpen) gsap.to([bubble, tag], { autoAlpha: 0, y: 8, duration: 0.3, overwrite: "auto" }); }, hold || 4200);
       };
       const cooldowns = {};
       const ready = (key, ms) => {
@@ -1359,11 +1392,13 @@ function NeoGuide() {
       guide.classList.toggle("is-silent", silent);
       const silentBtnRef = { el: null };
       const syncSilentBtn = () => {
+        // The pill says when he's muted, so a silent Neo never looks broken.
+        const fabTxt = shortcutsBtn && shortcutsBtn.querySelector(".neo-guide-fab-txt");
+        if (fabTxt) fabTxt.textContent = silent ? "Neo (bubbles off)" : "Talk to Neo";
         const b = silentBtnRef.el;
         if (!b) return;
-        b.textContent = `Silent: ${silent ? "on" : "off"}`;
-        b.setAttribute("aria-checked", silent ? "true" : "false");
-        b.setAttribute("aria-label", `Silent mode is ${silent ? "on" : "off"}. Activate to turn it ${silent ? "off" : "on"}.`);
+        b.setAttribute("aria-checked", silent ? "false" : "true");
+        b.setAttribute("aria-label", `Neo's speech bubbles: ${silent ? "off" : "on"}`);
       };
       const setSilent = (on) => {
         silent = on;
@@ -1375,16 +1410,20 @@ function NeoGuide() {
       // 12. Desktop radial menu: click HIM (not the page) for six actions on an arc beside him.
       //     Items live in the (non aria-hidden) UI layer as real buttons; they reuse the same handlers
       //     the phone chips and the Ask panel use. While it is open he stops following the cursor.
-      const RADIAL_YS = [-135, -81, -27, 27, 81, 135];   // vertical slots; x follows a circle of RADIAL_R
-      const RADIAL_R = 150, RADIAL_PILL_W = 120, FACE_DX = 40, FACE_DY = 30;
+      const FACE_DX = 40, FACE_DY = 30;
       let radialOpener = null, radialHideT, hitT = 0;
+      const radialFollow = { el: null, toggle: () => {}, follow: () => {}, dock: () => {} };   // the desktop driver wires the follow switch
+      let dragging = false;                                  // he's being dragged (desktop); cursor-follow stands down
       const RADIAL = [
+        { id: "ask", label: "Ask Neo", run: () => openAsk() },
         { id: "brief", label: "Start a brief", run: () => beginBrief() },
-        { id: "call", label: "Call", run: () => runAction({ type: "tel", href: kb.phone.href }) },
         { id: "wa", label: "WhatsApp", run: () => window.open(briefLinks("", briefCfg).whatsapp.replace(/\?text=$/, ""), "_blank", "noopener") },
-        { id: "ask", label: "Ask", run: () => openAsk() },
         { id: "tour", label: "Tour", run: () => startTour() },
-        { id: "silent", label: "Silent", keepOpen: true, run: () => setSilent(!silent) },
+      ];
+      // Settings, not actions: they stay as set, so they read as switches in their own card.
+      const PREFS = [
+        { id: "talk", label: "Speech bubbles", run: () => setSilent(!silent) },
+        { id: "follow", label: "Follow my cursor", run: () => radialFollow.toggle() },
       ];
       const radialButtons = [];
       if (radialEl) {
@@ -1392,20 +1431,42 @@ function NeoGuide() {
         RADIAL.forEach((m, i) => {
           const b = document.createElement("button");
           b.type = "button";
-          b.setAttribute("role", m.id === "silent" ? "menuitemcheckbox" : "menuitem");
+          b.setAttribute("role", "menuitem");
           b.textContent = m.label;
           b.style.setProperty("--i", String(i));
-          if (m.id === "silent") silentBtnRef.el = b;
           b.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (!m.keepOpen) closeMenu();
+            closeMenu();
             if (hasFace) { setMouth(MOUTH.grin); ledFlash(); gsap.delayedCall(1, () => setMouth(MOUTH.smirk)); }
-            if (m.keepOpen) { m.run(); return; }
             setTimeout(m.run, 160);
           });
           radialEl.appendChild(b);
           radialButtons.push(b);
         });
+        const prefs = document.createElement("div");
+        prefs.className = "neo-guide-prefs";
+        const prefsHead = document.createElement("p");
+        prefsHead.className = "neo-guide-prefs-head";
+        prefsHead.textContent = "Neo settings";
+        prefs.appendChild(prefsHead);
+        PREFS.forEach((m) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("role", "menuitemcheckbox");
+          b.innerHTML = `<span class="neo-guide-prefs-lbl"></span><span class="neo-guide-switch" aria-hidden="true"><i></i></span>`;
+          b.querySelector(".neo-guide-prefs-lbl").textContent = m.label;
+          if (m.id === "talk") silentBtnRef.el = b;
+          if (m.id === "follow") radialFollow.el = b;
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (hasFace) { blink("r"); ledFlash(); }
+            m.run();                                   // the menu stays open so the switch is seen to flip
+          });
+          prefs.appendChild(b);
+          radialButtons.push(b);
+        });
+        radialEl.appendChild(prefs);
+        radialFollow.el?.setAttribute("aria-checked", "false");
         syncSilentBtn();
       }
       function hideRadial() {
@@ -1423,32 +1484,22 @@ function NeoGuide() {
         if (!radialEl || !guideLive || menuOpen || touring) return;
         if (askOpen) closeAsk();
         radialOpener = opener;
-        const W = window.innerWidth, H = window.innerHeight;
-        const navEl = document.querySelector(".nx-nav") || document.querySelector(".nav");
-        const navBottom = navEl?.getBoundingClientRect().bottom ?? 74;
-        const side = (Number(gsap.getProperty(charWrap, "x")) || 0) + FACE_DX + RADIAL_R + RADIAL_PILL_W + 16 < W ? 1 : -1;
-        // He steps to a spot where the whole arc fits (clear of the nav and the bottom edge), then it opens.
-        const half = Math.max(...RADIAL_YS) + 24;
-        const x = side > 0 ? clamp(Number(gsap.getProperty(charWrap, "x")) || 0, 12, W - FACE_DX - RADIAL_R - RADIAL_PILL_W - 16)
-                           : clamp(Number(gsap.getProperty(charWrap, "x")) || 0, RADIAL_R + RADIAL_PILL_W + 16 - FACE_DX, W - 100);
-        const y = clamp((Number(gsap.getProperty(charWrap, "y")) || 0), navBottom + half - FACE_DY + 8, Math.max(navBottom + half - FACE_DY + 8, H - half - FACE_DY - 8));
-        gsap.to(charWrap, { x, y, duration: 0.3, ease: "power3.out", overwrite: "auto" });
-        gsap.to(spotlight, { top: y + 38, duration: 0.3, overwrite: "auto" });
-        charWrap.classList.toggle("is-flipped", side < 0);
-        radialEl.style.left = `${x + FACE_DX}px`;
-        radialEl.style.top = `${y + FACE_DY}px`;
-        radialEl.classList.toggle("is-left", side < 0);
-        radialButtons.forEach((b, i) => {
-          const dy = RADIAL_YS[i];
-          b.style.setProperty("--x", `${side * Math.round(Math.sqrt(RADIAL_R * RADIAL_R - dy * dy))}px`);
-          b.style.setProperty("--y", `${dy}px`);
-        });
         menuOpen = true; radialOpen = true;
         guide.classList.add("is-radial");
         clearTimeout(radialHideT);
         radialEl.hidden = false;
         shortcutsBtn && shortcutsBtn.setAttribute("aria-expanded", "true");
         setTimeout(() => { if (radialOpen) radialEl.classList.add("is-open"); }, 30);
+        requestAnimationFrame(() => {
+          if (!radialOpen) return;
+          const r = radialEl.getBoundingClientRect();
+          const svg = charWrap.querySelector(".neo-guide-char-svg");
+          const h = (svg && svg.getBoundingClientRect().height) || 96;
+          charWrap.classList.add("is-flipped");
+          guide.classList.add("is-bubble-above");
+          gsap.to(charWrap, { x: clamp(r.right - 100, 12, window.innerWidth - 100), y: Math.max(80, r.top - h + 10), duration: 0.35, ease: "power3.out", overwrite: "auto" });
+          gsap.to(spotlight, { autoAlpha: 0, duration: 0.2, overwrite: "auto" });
+        });
         setTimeout(() => { if (radialOpen && radialButtons[0]) radialButtons[0].focus({ preventScroll: true }); }, 60);
         if (hasFace) { blink("r"); ledFlash(); setMouth(MOUTH.grin); gsap.delayedCall(0.6, () => setMouth(MOUTH.smirk)); }
         hop(7); bump(0.2);
@@ -1470,8 +1521,44 @@ function NeoGuide() {
       };
       // One click on him opens the arc after a short beat. A second click inside that beat cancels it
       // (rapid clicking is the spin easter egg, not a menu request), and so does the spin itself.
+      let dragFrom = null;
+      const DRAG_MIN = 8;
+      const pillRect = () => shortcutsBtn?.getBoundingClientRect();
+      const overPill = (x, y) => { const r = pillRect(); return !!r && x > r.left - 30 && x < r.right + 30 && y > r.top - 50 && y < r.bottom + 30; };
+      const onDragMove = (e) => {
+        if (!dragFrom) return;
+        if (!dragging) {
+          if (Math.hypot(e.clientX - dragFrom.x, e.clientY - dragFrom.y) < DRAG_MIN) return;
+          dragging = true;
+          if (hitT) { clearTimeout(hitT); hitT = 0; }            // a drag is not a click: no menu
+          if (radialOpen) closeMenu();
+          guide.classList.add("is-dragging");
+          if (hasFace) { setMouth(MOUTH.oh, 0.1); ledFlash(); }
+          armsTo(70, -70, 0.15);
+        }
+        gsap.to(charWrap, { x: e.clientX - FACE_DX, y: e.clientY - FACE_DY, duration: 0.12, ease: "power2.out", overwrite: "auto" });
+        shortcutsBtn?.classList.toggle("is-drop", overPill(e.clientX, e.clientY));
+      };
+      const onDragEnd = (e) => {
+        window.removeEventListener("pointermove", onDragMove);
+        window.removeEventListener("pointerup", onDragEnd);
+        window.removeEventListener("pointercancel", onDragEnd);
+        const was = dragging;
+        dragFrom = null; dragging = false;
+        guide.classList.remove("is-dragging");
+        shortcutsBtn?.classList.remove("is-drop");
+        if (!was) return;
+        armsRest();
+        if (hasFace) gsap.delayedCall(0.3, () => setMouth(MOUTH.grin));
+        if (overPill(e.clientX, e.clientY)) radialFollow.dock();
+        else radialFollow.follow();
+      };
       const onHitDown = (e) => {
         if (!guideLive || e.button > 0) return;
+        dragFrom = { x: e.clientX, y: e.clientY };
+        window.addEventListener("pointermove", onDragMove);
+        window.addEventListener("pointerup", onDragEnd);
+        window.addEventListener("pointercancel", onDragEnd);
         if (hitT) { clearTimeout(hitT); hitT = 0; return; }
         if (radialOpen) { closeMenu(); return; }
         hitT = setTimeout(() => { hitT = 0; if (performance.now() - spunAt < 1500) return; openRadial("him"); }, 240);
@@ -1731,7 +1818,7 @@ function NeoGuide() {
         const svg = charWrap.querySelector(".neo-guide-char-svg");
         const h = (svg && svg.getBoundingClientRect().height) || 96;
         const perch = askOpen && panelEl && !panelEl.hidden;           // the Ask panel opens on his spot, so he perches on it
-        const r = (perch ? panelEl : askBtn)?.getBoundingClientRect();
+        const r = (perch ? panelEl : (shortcutsBtn || askBtn))?.getBoundingClientRect();
         if (!r || !r.width) return { x: window.innerWidth - 120, y: window.innerHeight - 140 };
         const x = perch ? r.right - 96 : r.left + r.width / 2 - 40;
         return { x: clamp(x, 12, window.innerWidth - 100), y: Math.max(80, r.top - h + 8) };
@@ -1739,10 +1826,9 @@ function NeoGuide() {
       const syncFollowUi = () => {
         guide.classList.toggle("is-docked", !following);
         guide.classList.toggle("is-following", following);
-        if (followBtn) {
-          followBtn.setAttribute("aria-pressed", following ? "true" : "false");
-          const label = followBtn.querySelector(".neo-guide-fab-txt");
-          if (label) label.textContent = following ? "Send Neo back" : "Take Neo along";
+        if (radialFollow.el) {
+          radialFollow.el.setAttribute("aria-checked", following ? "true" : "false");
+          radialFollow.el.setAttribute("aria-label", `Neo follows your cursor: ${following ? "on" : "off"}`);
         }
       };
       settleDock = (delay = 0, snap = false) => {
@@ -1787,11 +1873,14 @@ function NeoGuide() {
         following = false; persistFollow(); syncFollowUi();
         settleDock(0);
         armsRest();
-        if (say) setInfo({ label: "your guide", line: "back on my spot. scroll over me and i'll come along again." });
+        if (say) setInfo({ label: "your guide", line: "back on my spot. drag me out whenever you want company." });
       };
       const onFollowYes = () => startFollow();
       const onFollowNo = () => { declinedAt = performance.now(); hideFollowCard(); setInfo({ label: "your guide", line: "no problem. i'll be right here." }); };
       const onFollowBtn = () => (following ? dockNeo() : startFollow());
+      radialFollow.toggle = onFollowBtn;
+      radialFollow.follow = () => (following ? setInfo({ label: "your guide", line: "here's good. lead on." }) : startFollow());
+      radialFollow.dock = () => dockNeo();
       const onHitEnter = () => {
         if (following) return;
         clearTimeout(dwellT);
@@ -1817,7 +1906,7 @@ function NeoGuide() {
       syncFollowUi();
 
       const onMove = (event) => {
-        if (!guideLive) return;
+        if (!guideLive || dragging) return;
         // Docked (the default): he stays on his button and only his eyes follow the cursor. He trails the cursor
         // only after the visitor says yes.
         if (!following) {
@@ -2013,7 +2102,7 @@ function NeoGuide() {
       gsap.set([bubble, tag], { autoAlpha: 1, x: 0, y: 0 });
       gsap.set(beacon, { width: 0 });
       gsap.set(spotlight, { autoAlpha: 0, top: 188 });
-      setInfo({ label: "your guide", line: following ? "hi, i'm neo. i'll tag along and tell you what you're looking at." : "hi, i'm neo. i'll explain each part as you scroll. scroll over me if you want me to come along." });
+      setInfo({ label: "your guide", line: following ? "hi, i'm neo. i'll tag along and tell you what you're looking at." : "hi, i'm neo. i'll explain each part as you scroll. drag me out if you want me to come along." });
       window.addEventListener("mousemove", onMove, { passive: true });
       window.addEventListener("mouseleave", onLeave);
       window.addEventListener("click", onClick);
@@ -2243,9 +2332,7 @@ function NeoGuide() {
           </div>
         </div>
         <div className="neo-guide-fabs">
-          <button ref={followBtnRef} type="button" className="neo-guide-fab neo-guide-fab--follow" aria-pressed="false" aria-label="Let Neo follow your cursor, or send him back to his spot"><span className="neo-guide-fab-ico" aria-hidden="true">&#8599;</span><span className="neo-guide-fab-txt">Take Neo along</span></button>
-          <button ref={shortcutsBtnRef} type="button" className="neo-guide-fab neo-guide-fab--menu" aria-haspopup="menu" aria-expanded="false" aria-label="Neo shortcuts: brief, call, WhatsApp, ask, tour"><span className="neo-guide-fab-ico" aria-hidden="true">+</span><span className="neo-guide-fab-txt">Shortcuts</span></button>
-          <button ref={askBtnRef} type="button" className="neo-guide-fab neo-guide-fab--ask" aria-label="Ask Neo a question (press /)"><span className="neo-guide-fab-ico" aria-hidden="true">?</span><span className="neo-guide-fab-txt">Ask Neo</span></button>
+          <button ref={shortcutsBtnRef} type="button" className="neo-guide-fab neo-guide-fab--menu" aria-haspopup="menu" aria-expanded="false" aria-label="Talk to Neo: ask a question, start a brief, WhatsApp, tour, or bring him along (press / to ask)"><span className="neo-guide-fab-ico" aria-hidden="true">+</span><span className="neo-guide-fab-txt">Talk to Neo</span></button>
         </div>
       </div>
     </>

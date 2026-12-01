@@ -594,27 +594,54 @@
 .neo-guide-overlay.is-cursor-guide.is-nav-hover .neo-guide-hit { pointer-events: none; }
 
 /* ── Radial menu (UI layer, real buttons). Origin = his face centre, set from JS. ── */
-.neo-guide-ui > .neo-guide-radial { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 103; }
-.neo-guide-radial[hidden] { display: none; }
-.neo-guide-radial button {
-  position: absolute; left: 0; top: 0; pointer-events: auto; appearance: none;
-  min-height: 34px; padding: 0 14px; border-radius: 999px; white-space: nowrap; cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--guide-accent) 70%, transparent);
-  background: rgba(6,6,10,.95); color: var(--guide-ink);
-  font: 600 12px/1 var(--font-mono, monospace); letter-spacing: .02em;
-  box-shadow: 0 6px 20px rgba(0,0,0,.5), 0 0 14px color-mix(in srgb, var(--guide-accent) 14%, transparent);
-  opacity: 0; transform: translate(0, -50%) scale(.4); transform-origin: left center;
-  transition: opacity .18s ease, transform .3s cubic-bezier(.2,.9,.3,1.15), background-color .15s, color .15s;
-  transition-delay: calc(var(--i, 0) * 28ms);
+/* ── Neo menu (desktop): one panel above the pill, same family as the Ask panel. He perches on its top edge.
+   Actions are rows; settings sit under a divider as switches. ── */
+.neo-guide-ui > .neo-guide-radial {
+  position: fixed; right: 20px; bottom: 72px; width: 236px; z-index: 103;
+  display: flex; flex-direction: column; gap: 2px; padding: 8px;
+  background: #06060a; border: 1px solid color-mix(in srgb, var(--guide-accent, #ccff00) 50%, transparent); border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 28px color-mix(in srgb, var(--guide-accent, #ccff00) 8%, transparent);
+  opacity: 0; transform: translateY(8px) scale(.98); transform-origin: right bottom;
+  transition: opacity .18s ease, transform .24s cubic-bezier(.2,.9,.3,1);
 }
-.neo-guide-radial.is-left button { transform: translate(-100%, -50%) scale(.4); transform-origin: right center; }
-.neo-guide-radial.is-open button { opacity: 1; transform: translate(var(--x, 0), calc(var(--y, 0) - 50%)); }
-.neo-guide-radial.is-left.is-open button { transform: translate(calc(var(--x, 0) - 100%), calc(var(--y, 0) - 50%)); }
-.neo-guide-radial button:hover, .neo-guide-radial button:focus-visible { background: var(--guide-accent); color: var(--guide-on); }
-.neo-guide-radial button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.neo-guide-radial button[aria-checked="true"] { border-style: dashed; }
-/* While the arc is open his bubble and tag step aside so they never sit under the buttons */
+.neo-guide-radial[hidden] { display: none; }
+.neo-guide-radial.is-open { opacity: 1; transform: none; }
+.neo-guide-radial > button,
+.neo-guide-prefs button {
+  appearance: none; border: 0; background: transparent; cursor: pointer; width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 36px; padding: 0 10px; border-radius: 10px; white-space: nowrap; text-align: left;
+  color: var(--guide-ink, #ccff00); font: 600 12.5px/1 var(--font-mono, monospace); letter-spacing: .02em;
+  transition: background-color .15s, color .15s;
+}
+.neo-guide-radial > button::after { content: "→"; opacity: .45; transition: transform .15s, opacity .15s; }
+.neo-guide-radial > button:hover, .neo-guide-radial > button:focus-visible { background: var(--guide-accent, #ccff00); color: var(--guide-on, #06060a); }
+.neo-guide-radial > button:hover::after, .neo-guide-radial > button:focus-visible::after { opacity: 1; transform: translateX(2px); }
+.neo-guide-radial button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.neo-guide-prefs { margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.08); display: grid; gap: 2px; }
+.neo-guide-prefs-head { margin: 0 10px 4px; color: rgba(232,234,240,.45); font: 600 10px/1 var(--font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; }
+.neo-guide-prefs button { color: #e8eaf0; font-weight: 500; }
+.neo-guide-prefs button:hover { background: rgba(255,255,255,.05); }
+.neo-guide-switch {
+  position: relative; flex: none; width: 30px; height: 18px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.04); transition: background-color .2s, border-color .2s;
+}
+.neo-guide-switch i {
+  position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(232,234,240,.55); transition: transform .22s cubic-bezier(.2,.9,.3,1.2), background-color .2s;
+}
+.neo-guide-prefs button[aria-checked="true"] .neo-guide-switch { background: var(--guide-accent, #ccff00); border-color: transparent; }
+.neo-guide-prefs button[aria-checked="true"] .neo-guide-switch i { transform: translateX(12px); background: var(--guide-on, #06060a); }
+/* While the menu is open his bubble and tag step aside */
 .neo-guide-overlay.is-radial :is(.neo-guide-bubble, .neo-guide-tag) { opacity: 0 !important; visibility: hidden !important; }
+
+/* Drag him out to bring him along; drop him on the pill to send him home. */
+.neo-guide-overlay.is-cursor-guide .neo-guide-hit { cursor: grab; }
+.neo-guide-overlay.is-dragging .neo-guide-hit { cursor: grabbing; }
+.neo-guide-overlay.is-dragging :is(.neo-guide-bubble, .neo-guide-tag) { opacity: 0 !important; visibility: hidden !important; }
+.neo-guide-overlay.is-dragging ~ .neo-guide-ui .neo-guide-fab--menu,
+.neo-guide-fab--menu.is-drop { border-style: dashed; }
+.neo-guide-fab--menu.is-drop { background: color-mix(in srgb, var(--guide-accent, #ccff00) 18%, transparent); }
 
 /* ── Guided tour: step counter + skip, always visible (silent mode only hides the spoken line) ── */
 .neo-guide-ui > .neo-guide-tour {
@@ -634,7 +661,7 @@
 .neo-guide-tour button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (min-width: 761px) and (pointer: fine) { .neo-guide-ui > .neo-guide-tour { bottom: auto; } }
 @media (prefers-reduced-motion: reduce) {
-  .neo-guide-radial button { transition: none; }
+  .neo-guide-radial, .neo-guide-radial button, .neo-guide-switch, .neo-guide-switch i { transition: none; }
 }
 
 /* ── Docked Neo (desktop). Default: he sits on the Ask Neo button. He trails the cursor only if the visitor says yes. ── */
