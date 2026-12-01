@@ -35,7 +35,7 @@ const nextConfig = {
       { source: '/neo/labs/academy-sports', destination: '/neo/labs/forms', permanent: true },
       { source: '/trust/labs/academy-sports', destination: '/trust/labs/forms', permanent: true },
       { source: '/labs/academy-sports', destination: '/neo/labs/forms', permanent: true },
-      ...['privacy-policy','terms-of-service','cookie-policy','data-deletion'].map(page=>({source:'/'+page,destination:'/'+page+'.html',permanent:true})),
+      ...['privacy-policy','terms-of-service','cookie-policy','data-deletion','giveaway-terms'].map(page=>({source:'/'+page,destination:'/'+page+'.html',permanent:true})),
       ...['academy','marketing','labs','customers','company','contact'].map(page=>({source:'/'+page+'/:detail*',destination:'/neo/'+page+'/:detail*',permanent:true}))];
   },
 };
