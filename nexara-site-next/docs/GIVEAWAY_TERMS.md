@@ -35,7 +35,7 @@ Entries that don't meet these conditions are removed, even after the draw. We ma
 ## 3. How to enter
 
 1. Follow [@builtbynexara](https://www.instagram.com/builtbynexara) on Instagram.
-2. Comment **WEBSITE** on the giveaway post.
+2. Comment on the giveaway reel: **WEBSITE** or **your business name**. Either one counts, and so does any other genuine comment.
 
 That's all. **You don't share any personal or business details to enter.** This Giveaway is purely our way of giving back. We have just crossed 100+ followers, our first milestone on our Instagram page, so we are celebrating by giving a website away. Your comment is your entry. Only the winner is asked for details later, to confirm they qualify (see Section 6).
 
@@ -46,6 +46,7 @@ You must keep following the account until the winner is announced.
 - Entry is free. **You don't have to buy anything.** Buying something won't improve your chances.
 - Each Instagram account gets **one entry**. Commenting more than once doesn't add entries.
 - We disqualify entries from fake, bot or newly created throwaway accounts, and entries from people who use more than one account.
+- **If Instagram hides your comment**, it can still count. Send a DM to @builtbynexara before the Giveaway closes saying you followed and commented, and we'll check and count it. We can't count a comment we can't verify.
 - Tagging or sharing with others is welcome, but it doesn't give you extra entries.
 
 ## 4. The prize
@@ -68,7 +69,7 @@ There is **one** winner. The winner gets a starter pack for their business:
 
 ## 5. How the winner is picked
 
-- After the Giveaway closes, we check every comment against Sections 2 and 3.
+- After the Giveaway closes, we check every comment, including any Instagram has hidden, against Sections 2 and 3.
 - We pick the winner **at random** from valid entries, using an automated random selection tool. We screen-record the draw.
 - We draw 5 names in order: the winner and 4 standby winners. If the winner doesn't qualify or doesn't reply in time, the prize passes to the next name, and so on.
 
